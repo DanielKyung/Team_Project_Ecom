@@ -4,17 +4,17 @@
 from agent_system.agents.local_workflow import execute_tool, freeze_tools, workflow_tool
 
 WORKFLOW_TOOLS = freeze_tools({
-    'route_recipient_flow': ('agent_system.approval_demo.recipient_flow', 'route_recipient_flow'),
-    'register_campaign_report': ('agent_system.approval_demo.recipient_flow', 'register_campaign_report'),
-    'mark_pdf_ready': ('agent_system.approval_demo.recipient_flow', 'mark_pdf_ready'),
-    'register_png': ('agent_system.approval_demo.delivery_r42', 'register_png'),
-    'start_recipient_confirmation': ('agent_system.approval_demo.recipient_flow', 'start_recipient_confirmation'),
-    'prepare_send': ('agent_system.approval_demo.delivery_r42', 'prepare_send'),
-    'post_buttons': ('agent_system.approval_demo.delivery_r42', 'post_buttons'),
-    'revise_mail': ('agent_system.approval_demo.delivery_r42', 'revise_mail'),
-    'confirm_recipient': ('agent_system.approval_demo.recipient_flow', 'confirm_recipient'),
-    'sync_delivery': ('agent_system.orchestrator.tools.campaign_page_final_r428', 'sync_delivery'),
-    'run_approval_demo_command': ('agent_system.approval_demo.slack_flow', 'run_approval_demo_command'),
+    'route_recipient_flow': ('agent_system.tools.execution.recipient_tools', 'route_recipient_flow'),
+    'register_campaign_report': ('agent_system.tools.execution.recipient_tools', 'register_campaign_report'),
+    'mark_pdf_ready': ('agent_system.tools.execution.recipient_tools', 'mark_pdf_ready'),
+    'register_png': ('agent_system.tools.execution.attachment_tools', 'register_png'),
+    'start_recipient_confirmation': ('agent_system.tools.execution.recipient_tools', 'start_recipient_confirmation'),
+    'prepare_send': ('agent_system.tools.execution.attachment_tools', 'prepare_send'),
+    'post_buttons': ('agent_system.tools.execution.attachment_tools', 'post_buttons'),
+    'revise_mail': ('agent_system.tools.execution.attachment_tools', 'revise_mail'),
+    'confirm_recipient': ('agent_system.tools.execution.recipient_tools', 'confirm_recipient'),
+    'sync_delivery': ('agent_system.tools.content.page_render_tools', 'sync_delivery'),
+    'run_approval_demo_command': ('agent_system.tools.execution.slack_flow', 'run_approval_demo_command'),
 })
 
 def run(action, /, *args, **kwargs):

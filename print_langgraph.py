@@ -26,7 +26,7 @@ print(f"[3] 출력 폴더 생성: {OUTPUT_DIR}")
 # LangGraph import
 # --------------------------------------------------
 try:
-    from agent_system.common_tools.graph import graph
+    from agent_system.analysis.graph import graph
     print("[4] LangGraph 구조 가져오기 성공")
 except Exception as e:
     print("[ERROR] graph import 실패")

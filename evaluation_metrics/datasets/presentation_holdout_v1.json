@@ -1,0 +1,642 @@
+{
+  "description": "평가 전 고정 신규 문항. 기존 실패를 알고 설계하므로 완전히 블라인드인 검증 세트 아님. 평가 중 운영 코드·정답 수정 금지.",
+  "llm": [
+    {
+      "id": "N01",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "chitchat",
+      "request": "어떤 정보를 먼저 드려야 분석할 수 있나요?"
+    },
+    {
+      "id": "N02",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "chitchat",
+      "request": "아직 상품군 결정하지 않았으니 잠시 보류하자"
+    },
+    {
+      "id": "N03",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "chitchat",
+      "request": "기획전 일정이 정해졌는지 확인만 하고 싶어"
+    },
+    {
+      "id": "N04",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "chitchat",
+      "request": "분석 결과가 없는데 순위만 바꿀 수 있어?"
+    },
+    {
+      "id": "N05",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "chitchat",
+      "request": "고객 선정이 무슨 뜻인지 설명해줘"
+    },
+    {
+      "id": "N06",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "H&M 2018년 12월 매장 구매 건수 알려줘",
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N07",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "H&M 검정색 코트와 베이지색 코트 판매 건수를 비교해줘",
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N08",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "구매확률을 바탕으로 셔츠 고객을 선정해줘",
+      "expected_route": [
+        "targeting"
+      ]
+    },
+    {
+      "id": "N09",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "H&M 고객의 연령대별 구매 횟수를 집계해줘",
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N10",
+      "group": "independent",
+      "axis": "의도 경계 판단",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "H&M 2020년 상반기 Dress 구매 건수 월별로 알려줘",
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N11",
+      "group": "independent",
+      "axis": "확정값 추출",
+      "category": "신규 고정 문항",
+      "intent": "decision",
+      "request": "이번 기획전 주제는 간절기 캠퍼스룩으로 정할게",
+      "updates_contains": {
+        "theme": [
+          "캠퍼스룩"
+        ]
+      }
+    },
+    {
+      "id": "N12",
+      "group": "independent",
+      "axis": "확정값 추출",
+      "category": "신규 고정 문항",
+      "intent": "decision",
+      "request": "상품군은 가디건으로 최종 결정했어",
+      "updates_contains": {
+        "category": [
+          "가디건"
+        ]
+      }
+    },
+    {
+      "id": "N13",
+      "group": "independent",
+      "axis": "확정값 추출",
+      "category": "신규 고정 문항",
+      "intent": "decision",
+      "request": "대상 고객은 40대로 확정하자",
+      "updates_contains": {
+        "target": [
+          "40"
+        ]
+      }
+    },
+    {
+      "id": "N14",
+      "group": "independent",
+      "axis": "워크플로 시작",
+      "category": "신규 고정 문항",
+      "intent": "workflow",
+      "request": "신학기 기획전을 새로 준비할 건데 상품 선정부터 전체 순서대로 진행해줘",
+      "workflow": "trend_planning"
+    },
+    {
+      "id": "N15",
+      "group": "independent",
+      "axis": "워크플로 시작",
+      "category": "신규 고정 문항",
+      "intent": "workflow",
+      "request": "가을 기획전 준비를 처음 단계부터 시작하자",
+      "workflow": "trend_planning"
+    },
+    {
+      "id": "N16",
+      "group": "context",
+      "axis": "후속 질문 조건 유지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "연도만 2020년으로 변경해서 동일하게 집계해줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "2020",
+        "남성",
+        "코트",
+        [
+          "매장",
+          "오프라인",
+          "store"
+        ]
+      ],
+      "must_exclude": [
+        "2019"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N17",
+      "group": "context",
+      "axis": "후속 질문 조건 유지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "이번에는 온라인 채널 결과로 바꿔줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "2019",
+        "남성",
+        "코트",
+        "온라인"
+      ],
+      "must_exclude": [
+        "매장",
+        "오프라인"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N18",
+      "group": "context",
+      "axis": "후속 질문 조건 유지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "여성 고객 기준으로 같은 조건을 다시 적용해줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "2019",
+        "여성",
+        "코트",
+        [
+          "매장",
+          "오프라인",
+          "store"
+        ]
+      ],
+      "must_exclude": [
+        "남성"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N19",
+      "group": "context",
+      "axis": "후속 질문 조건 유지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "코트 대신 가디건으로 나머지는 그대로 조회해줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "2019",
+        "남성",
+        "가디건",
+        [
+          "매장",
+          "오프라인",
+          "store"
+        ]
+      ],
+      "must_exclude": [
+        "코트"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N20",
+      "group": "context",
+      "axis": "후속 질문 조건 유지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "상위 2개만 표시하고 기존 조건은 유지해줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "2",
+        "2019",
+        "남성",
+        "코트",
+        [
+          "매장",
+          "오프라인",
+          "store"
+        ]
+      ],
+      "must_exclude": [],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N21",
+      "group": "context",
+      "axis": "후속 질문 조건 유지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "표로만 정리해줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "2019",
+        "남성",
+        "코트",
+        [
+          "매장",
+          "오프라인",
+          "store"
+        ]
+      ],
+      "must_exclude": [],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N22",
+      "group": "context",
+      "axis": "후속 질문 조건 유지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "2020년 온라인 구매 기준으로 같은 분석을 해줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "2020",
+        "남성",
+        "코트",
+        "온라인"
+      ],
+      "must_exclude": [
+        "2019",
+        "매장",
+        "오프라인"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N23",
+      "group": "context",
+      "axis": "후속 질문 조건 유지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "월별 구매 건수로 집계 단위만 바꿔줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "2019",
+        "남성",
+        "코트",
+        [
+          "매장",
+          "오프라인",
+          "store"
+        ],
+        "월별"
+      ],
+      "must_exclude": [],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N24",
+      "group": "context",
+      "axis": "새 질문 조건 상속 금지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "H&M 전체 상품의 색상별 거래 건수를 알려줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "색상"
+      ],
+      "must_exclude": [
+        "남성",
+        "코트",
+        "매장",
+        "2019"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N25",
+      "group": "context",
+      "axis": "새 질문 조건 상속 금지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "H&M 전체 고객의 평균 연령을 구해줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "연령"
+      ],
+      "must_exclude": [
+        "남성",
+        "코트",
+        "매장",
+        "2019"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N26",
+      "group": "context",
+      "axis": "새 질문 조건 상속 금지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "2020년 H&M 전체 온라인 구매 건수만 알려줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "2020",
+        "온라인"
+      ],
+      "must_exclude": [
+        "남성",
+        "코트",
+        "매장",
+        "2019"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N27",
+      "group": "context",
+      "axis": "새 질문 조건 상속 금지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "H&M 상품 데이터의 상품 유형 개수를 알려줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "상품 유형"
+      ],
+      "must_exclude": [
+        "남성",
+        "코트",
+        "매장",
+        "2019"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N28",
+      "group": "context",
+      "axis": "새 질문 조건 상속 금지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "새로 전체 고객 수를 집계해줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "고객"
+      ],
+      "must_exclude": [
+        "남성",
+        "코트",
+        "매장",
+        "2019"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N29",
+      "group": "context",
+      "axis": "새 질문 조건 상속 금지",
+      "category": "신규 고정 문항",
+      "intent": "analysis",
+      "request": "H&M 전체 판매 내역의 월별 건수를 조회해줘",
+      "last_analysis": {
+        "question": "H&M 2019년 남성용 코트 매장 구매 건수 Top 5를 막대그래프로 보여줘",
+        "sources": [
+          "H&M"
+        ],
+        "route": "general_analysis",
+        "chart_type": "bar",
+        "purpose": "2019년 남성용 코트 매장 구매 순위"
+      },
+      "must_include": [
+        "월별"
+      ],
+      "must_exclude": [
+        "남성",
+        "코트",
+        "매장",
+        "2019"
+      ],
+      "expected_route": [
+        "general_analysis"
+      ]
+    },
+    {
+      "id": "N30",
+      "group": "context",
+      "axis": "맥락 기반 답변",
+      "category": "신규 고정 문항",
+      "intent": "chitchat",
+      "request": "현재 확정한 타깃 연령이 어떻게 되지?",
+      "campaign": {
+        "values": {
+          "target": "40대",
+          "category": "코트"
+        }
+      },
+      "reply_contains": [
+        "40"
+      ]
+    }
+  ],
+  "analysis": [
+    [
+      "G01",
+      "H&M 2018년 12월 매장 구매 건수 알려줘",
+      "scalar",
+      "SELECT COUNT(*) FROM hm.transactions WHERE t_dat >= DATE '2018-12-01' AND t_dat < DATE '2019-01-01' AND sales_channel_id=1"
+    ],
+    [
+      "G02",
+      "H&M 2020년 7월 온라인 구매 건수 알려줘",
+      "scalar",
+      "SELECT COUNT(*) FROM hm.transactions WHERE t_dat >= DATE '2020-07-01' AND t_dat < DATE '2020-08-01' AND sales_channel_id=2"
+    ],
+    [
+      "G03",
+      "H&M 2019년 2월 전체 구매 건수 알려줘",
+      "scalar",
+      "SELECT COUNT(*) FROM hm.transactions WHERE t_dat >= DATE '2019-02-01' AND t_dat < DATE '2019-03-01'"
+    ],
+    [
+      "G04",
+      "H&M 2020년 8월 매장 구매 건수 알려줘",
+      "scalar",
+      "SELECT COUNT(*) FROM hm.transactions WHERE t_dat >= DATE '2020-08-01' AND t_dat < DATE '2020-09-01' AND sales_channel_id=1"
+    ],
+    [
+      "G05",
+      "H&M 2019년 11월 온라인 구매 건수 알려줘",
+      "scalar",
+      "SELECT COUNT(*) FROM hm.transactions WHERE t_dat >= DATE '2019-11-01' AND t_dat < DATE '2019-12-01' AND sales_channel_id=2"
+    ],
+    [
+      "G06",
+      "H&M 2020년 6월 전체 구매 건수 알려줘",
+      "scalar",
+      "SELECT COUNT(*) FROM hm.transactions WHERE t_dat >= DATE '2020-06-01' AND t_dat < DATE '2020-07-01'"
+    ]
+  ]
+}

@@ -313,9 +313,7 @@ def run_turn(question: str, thread_id: str, llm_config: dict, graph=None, metada
     graph = graph or get_graph()
     # CART_SIGNAL_CATEGORY_CONTEXT_V1: 직전 카테고리 비교는 H&M 상품 검색으로 라우팅하지 않음
     if action is None:
-        from agent_system.orchestrator.tools.category_comparison import (
-            is_category_followup, build_category_comparison,
-        )
+        from agent_system.tools.campaign.category_comparison import is_category_followup, build_category_comparison
         if is_category_followup(question):
             snapshot = _snapshot(graph, thread_id)
             values = getattr(snapshot, "values", {}) or {}
@@ -334,14 +332,14 @@ def run_turn(question: str, thread_id: str, llm_config: dict, graph=None, metada
     result = _run_turn(question, thread_id, llm_config, graph, metadata, action)
     # 대분류 확정 턴은 워크플로 실행이 아닌 대화 응답으로 종료하므로,
     # 저장된 분석 증거에서 표·그래프를 이 시점에 별도 첨부한다.
-    from agent_system.orchestrator.tools.category_planning.confirmation_report import enrich_confirmation_result
+    from agent_system.tools.campaign.confirmation_report import enrich_confirmation_result
     if result.get("turn_type") == "chitchat":
-        from agent_system.orchestrator.tools.category_planning.confirmation_report import is_subtype_replay_request
+        from agent_system.tools.campaign.confirmation_report import is_subtype_replay_request
         approval_turn = (action or {}).get("type") == "category_confirm"
         replay_turn = is_subtype_replay_request(question)
         # 유형을 선택한 직후는 색상 증거만 추가한다. 승인을 다시 요청하지 않는다.
         # 상세 분석은 후보를 잠깐 표시할 뿐, 선택·확정 상태를 변경하지 않는다.
-        from agent_system.orchestrator.tools.category_planning.exploration_r28 import requested_subtype_review
+        from agent_system.tools.campaign.selection_request_tools import requested_subtype_review
         snapshot = _snapshot(graph, thread_id)
         run = ((getattr(snapshot, "values", None) or {}) if snapshot is not None else {}).get("workflow_run") or {}
         preview = requested_subtype_review(question, run.get('subtype_options') or []) if (
@@ -377,7 +375,7 @@ def run_turn(question: str, thread_id: str, llm_config: dict, graph=None, metada
             actions = []
     # R42.2: 실제 R40 제안의 집계만 PNG로 전달 (실패해도 텍스트·승인 유지).
     if actions and actions[0].get('type') == 'target_selection_review' and actions[0].get('fixed_policy'):
-        from agent_system.orchestrator.tools.target_presentation_r422 import optional_chart
+        from agent_system.tools.targeting.presentation_tools import optional_chart
         snapshot = _snapshot(graph, thread_id)
         display_run = (getattr(snapshot, 'values', None) or {}).get('workflow_run') or {}
         target = display_run.get('campaign_target_r39') or {}
@@ -454,7 +452,7 @@ def _run_turn(question: str, thread_id: str, llm_config: dict, graph, metadata: 
             return _resume_approval(graph, config, turn_id, thread_id, decision,
                                     f"[버튼] {APPROVAL_BUTTON_LABELS[decision]}")
         if kind == 'target_selection_review':
-            from agent_system.orchestrator.tools.campaign_target_r39 import review_action_valid
+            from agent_system.tools.targeting.prediction_tools import review_action_valid
             snapshot = _snapshot(graph, thread_id)
             run = (getattr(snapshot, 'values', None) or {}).get('workflow_run') or {}
             if pending_interrupt(graph, thread_id) is not None or not review_action_valid(run, action):
@@ -462,7 +460,7 @@ def _run_turn(question: str, thread_id: str, llm_config: dict, graph, metadata: 
             question = '__cart_target_review__:' + action['command']
             skip_approval_check = True
         elif kind == 'segment_copy_review':
-            from agent_system.orchestrator.tools.campaign_copy_r41 import action_valid
+            from agent_system.tools.content.segment_copy_tools import action_valid
             snapshot = _snapshot(graph, thread_id)
             run = (getattr(snapshot, 'values', None) or {}).get('workflow_run') or {}
             if pending_interrupt(graph, thread_id) is not None or not action_valid(run, action):

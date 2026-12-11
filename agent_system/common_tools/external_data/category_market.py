@@ -23,7 +23,7 @@ def analyze_category(category, products, reviews, naver, collected_at=None):
     apply_keyword_policy(KEYWORD_CATEGORY)
     mapped = [k for k in keys if KEYWORD_CATEGORY.get(k) == category]
     metrics = summarize_naver(naver, [{'naver_keywords': mapped}], KEYWORD_CATEGORY)
-    from agent_system.orchestrator.tools.category_planning.subtype_selection import ranked_keywords
+    from agent_system.tools.campaign.subtype_selection import ranked_keywords
     positive = ranked_keywords(metrics)
     # 키워드별 증가율만으로 유형을 한 개 확정하지 않습니다.
     # 소분류 선정은 후속 단계의 H&M 구매 근거와 상품 유형 검증을 거칩니다.

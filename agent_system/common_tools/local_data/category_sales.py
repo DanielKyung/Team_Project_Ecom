@@ -18,7 +18,7 @@ def category_sales(age_min: int | None = None, age_max: int | None = None, chann
     """
     from agent_system.common_tools.local_data import hm_products
     from common.db_client import get_analysis_connection
-    from agent_system.orchestrator.tools.category_planning.analysis_scope_r427 import plan_scope
+    from agent_system.tools.campaign.audience_analysis_scope import plan_scope
     expected = plan_scope(period_plan)
     if age_min is None and age_max is None:
         age_min, age_max = expected['age_min'], expected['age_max']
@@ -30,7 +30,7 @@ def category_sales(age_min: int | None = None, age_max: int | None = None, chann
     channel = 'online' if channel is None else channel
     if channel not in hm_products.CHANNELS:
         raise ValueError('알 수 없는 구매 채널입니다')
-    from agent_system.orchestrator.tools.campaign_scope_r43 import plan_scope as campaign_scope, eligible_articles, labels
+    from agent_system.tools.campaign.scope_tools import plan_scope as campaign_scope, eligible_articles, labels
     if period_plan and 'campaign_scope' in period_plan:
         selected_scope = campaign_scope(period_plan)
         if requested_channel is not None and requested_channel != selected_scope['channel']:

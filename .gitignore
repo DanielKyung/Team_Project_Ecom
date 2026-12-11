@@ -274,7 +274,7 @@ project_agent/
 /backup/
 
 # CART_SIGNAL 테스트 코드 및 테스트 산출물
-/tests/
+
 /local_tests/
 /WORKS/
 /audit_output/
@@ -298,3 +298,39 @@ project_agent/
 
 # 외부 데이터 수집기 실행 결과
 /external_data/data/
+
+# CART_SIGNAL: 테스트 코드만 추적하고 로컬 산출물은 제외
+/tests/**
+!/tests/**/
+!/tests/**/*.py
+!/tests/README.md
+/tests/**/__pycache__/
+/tests/**/output/
+/tests/**/outputs/
+/tests/**/results/
+/tests/**/runtime/
+/tests/**/logs/
+/tests/**/.pytest_cache/
+/tests/**/.env*
+
+# 평가 소스만 추적: 실측 결과·캐시·과거 자료 제외
+/evaluation_metrics/*
+!/evaluation_metrics/*.py
+!/evaluation_metrics/README*.md
+!/evaluation_metrics/cases/
+!/evaluation_metrics/datasets/
+/evaluation_metrics/cases/*
+!/evaluation_metrics/cases/llm_cases.json
+!/evaluation_metrics/cases/slack_main.csv
+!/evaluation_metrics/cases/slack_additional.csv
+/evaluation_metrics/datasets/*
+!/evaluation_metrics/datasets/presentation_holdout_v1.json
+!/evaluation_metrics/baseline_history.json
+/performance_fix_r1/
+/performance_minimal/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

@@ -4,19 +4,19 @@
 from agent_system.agents.local_workflow import execute_tool, freeze_tools, workflow_tool
 
 WORKFLOW_TOOLS = freeze_tools({
-    'build_summary': ('agent_system.orchestrator.tools.campaign_selection', 'build_summary'),
-    'build_selling_point_evidence': ('agent_system.orchestrator.tools.campaign_selection', 'build_selling_point_evidence'),
-    'generate_candidates': ('agent_system.orchestrator.tools.campaign_copy', 'generate_candidates'),
-    'regenerate_copy': ('agent_system.orchestrator.tools.copy_revision', 'regenerate_copy'),
-    'replay_copy_step': ('agent_system.orchestrator.tools.copy_revision', 'replay_copy_step'),
-    'create_initial_preview': ('agent_system.orchestrator.tools.campaign_page', 'create_initial_preview'),
-    'revise_preview': ('agent_system.orchestrator.tools.campaign_page', 'revise_preview'),
-    'regenerate_preview': ('agent_system.orchestrator.tools.campaign_page', 'regenerate_preview'),
-    'undo_preview': ('agent_system.orchestrator.tools.campaign_page', 'undo_preview'),
-    'render_preview_image': ('agent_system.orchestrator.tools.campaign_page', 'render_preview_image'),
-    'handle_segment_copy': ('agent_system.orchestrator.tools.campaign_copy_r41', 'handle'),
-    'handle_final_page': ('agent_system.orchestrator.tools.campaign_page_final_r428', 'handle'),
-    'handle_final_page_button': ('agent_system.orchestrator.tools.campaign_page_final_r428', 'handle_button'),
+    'build_summary': ('agent_system.tools.content.selling_point_tools', 'build_summary'),
+    'build_selling_point_evidence': ('agent_system.tools.content.selling_point_tools', 'build_selling_point_evidence'),
+    'generate_candidates': ('agent_system.tools.content.copy_tools', 'generate_candidates'),
+    'regenerate_copy': ('agent_system.tools.content.copy_revision_tools', 'regenerate_copy'),
+    'replay_copy_step': ('agent_system.tools.content.copy_revision_tools', 'replay_copy_step'),
+    'create_initial_preview': ('agent_system.tools.content.page_preview_tools', 'create_initial_preview'),
+    'revise_preview': ('agent_system.tools.content.page_preview_tools', 'revise_preview'),
+    'regenerate_preview': ('agent_system.tools.content.page_preview_tools', 'regenerate_preview'),
+    'undo_preview': ('agent_system.tools.content.page_preview_tools', 'undo_preview'),
+    'render_preview_image': ('agent_system.tools.content.page_preview_tools', 'render_preview_image'),
+    'handle_segment_copy': ('agent_system.tools.content.segment_copy_tools', 'handle'),
+    'handle_final_page': ('agent_system.tools.content.page_render_tools', 'handle'),
+    'handle_final_page_button': ('agent_system.tools.content.page_render_tools', 'handle_button'),
 })
 
 def run(action, /, *args, **kwargs):

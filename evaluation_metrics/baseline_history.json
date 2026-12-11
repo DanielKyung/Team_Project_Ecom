@@ -1,0 +1,9 @@
+{
+  "source": "사용자 제공 2026-11-25 터미널·Slack 실전 기록. 신규 평가 아님",
+  "version": "R42.8.3",
+  "regression": {"passed": 536, "failed": 0, "deselected": 1, "seconds": 62.92, "command": "python -m pytest -q -m not db"},
+  "single_observations_seconds": {"target_selection": 22.6, "target_approval": 2.6, "replay_before_chart_fix": 0.4, "initial_image_R428": 63.6, "cta_edit_R4283": 2.3},
+  "mail": "Gmail에서 PDF·PNG 두 첨부 수신 확인. 해시 비교는 미실행",
+  "llm_accuracy": null,
+  "rag": "excluded"
+}

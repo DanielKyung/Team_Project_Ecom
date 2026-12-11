@@ -93,7 +93,7 @@ def check_approval_node(state) -> dict:
         return {}
 
     # ── 여기서 그래프가 멈춤 (Checkpointer에 저장). resume 값이 들어오면 아래로 진행
-    from .progress_status import emit_progress
+    from agent_system.orchestrator.tools.progress import emit_progress
     emit_progress("🔐 총괄 에이전트 | 승인 요청 및 상태 확인 중...")
     answer = interrupt({"type": "approval", "title": request.get("title", ""), "question": approval_prompt(request)})
 
@@ -107,7 +107,7 @@ def check_approval_node(state) -> dict:
     requested = dict(request.get("updates") or {})
     if (kind == "approve" and review_run.get("period_plan") and "schedule" in requested
             and review_run.get("status") not in ("done", "cancelled")):
-        from agent_system.orchestrator.tools.category_planning.period_context import schedule_matches
+        from agent_system.tools.campaign.period_context import schedule_matches
         if not schedule_matches(review_run, requested["schedule"]):
             reply = "승인하지 않았습니다: 운영 일정 변경은 새 분석에서만 가능합니다."
             return {"campaign": campaign, "pending_approval": {},
@@ -130,7 +130,7 @@ def check_approval_node(state) -> dict:
                     "messages": [AIMessage(content=f"승인하지 않았습니다: {exc}", name="orchestrator")]}
 
     if kind == "approve" and review_run.get("workflow") == "trend_planning" and review_run.get("waiting_key") == "selling_points":
-        from agent_system.orchestrator.tools.campaign_selection import updates, ids_from
+        from agent_system.tools.content.selling_point_tools import updates, ids_from
         try:
             summary = review_run.get("campaign_summary") or {}
             if not summary or summary.get("ids") != ids_from(campaign) or summary.get("category") != (campaign.get("values") or {}).get("category"):
@@ -143,7 +143,7 @@ def check_approval_node(state) -> dict:
                     "turn_type": "approval", "reply": reply, "messages": [AIMessage(content=reply, name="orchestrator")]}
     if (kind == "approve" and review_run.get("workflow") == "trend_planning"
             and review_run.get("waiting_key") == "page"):
-        from agent_system.orchestrator.tools.campaign_copy import selected_copy_value
+        from agent_system.tools.content.copy_tools import selected_copy_value
         from agent_system.agents.validation_agent import validate_candidates
         package = review_run.get("copy_package") or {}
         chosen = next((c for c in package.get("candidates") or []
@@ -175,10 +175,10 @@ def check_approval_node(state) -> dict:
         # 상품군 승인과 워크플로의 선택 상태를 같은 요청에서 함께 갱신한다.
         synced_run = None
         if "category" in updates and "products" not in updates:
-            from agent_system.orchestrator.tools.subtype_route_guard import confirm_category_run
+            from agent_system.orchestrator.tools.route_guards import confirm_category_run
             synced_run = confirm_category_run(review_run, str(updates["category"]))
         if "selling_points" in updates and review_run.get("campaign_summary"):
-            from agent_system.orchestrator.tools.campaign_copy import _selected
+            from agent_system.tools.content.copy_tools import _selected
             points = _selected(updates["selling_points"]).get("points") or []
             reply = ("소구점을 확정했습니다.\n\n확정 소구점: " + " / ".join(points)
                      + "\n\n선택한 근거를 바탕으로 대표 문구 3안을 작성하고 검증합니다.")
@@ -198,7 +198,7 @@ def check_approval_node(state) -> dict:
         reply = "승인 요청을 취소했습니다. 확정값은 바꾸지 않았습니다."
 
     if kind == "approve" and synced_run is not None:
-        from agent_system.orchestrator.tools.subtype_route_guard import subtype_status_reply
+        from agent_system.orchestrator.tools.route_guards import subtype_status_reply
         reply += "\n\n" + subtype_status_reply(synced_run)
     result = {
         "campaign": campaign,

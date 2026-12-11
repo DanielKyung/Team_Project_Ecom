@@ -88,7 +88,7 @@ class ChatService:
     # ------------------------------------------------------------------ 결과 → JSON
     @staticmethod
     def _dataframe(result: dict):
-        from agent_system.common_tools.execution_tools.output_tools import select_result_dataframe
+        from agent_system.tools.general.output_tools import select_result_dataframe
 
         return select_result_dataframe(result)[0]
 
@@ -101,7 +101,7 @@ class ChatService:
             files.append(self._file("png", Path(str(png)), user_id))
         if df is not None and not result.get("error"):
             # 공통 Tool: Slack Delivery와 같은 규칙으로 결과 CSV 생성 (0행·대용량은 생략)
-            from agent_system.common_tools.execution_tools.output_tools import prepare_result_csv
+            from agent_system.tools.general.output_tools import prepare_result_csv
 
             csv_path = prepare_result_csv(result)["path"]
             if csv_path is not None:

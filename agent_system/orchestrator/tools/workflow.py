@@ -149,7 +149,7 @@ def run_status_text(run: dict | None, campaign: dict | None = None) -> str:
     head = f"{step.title}"
     if run.get("status") == "waiting_input":
         if run.get("waiting_key") == "campaign_period":
-            from agent_system.orchestrator.tools.category_planning.period_context import date_prompt
+            from agent_system.tools.campaign.period_context import date_prompt
             return date_prompt(run)
         if run.get("waiting_key") == "category_confirmation":
             category = run.get("review_category") or "선택한 카테고리"
@@ -160,7 +160,7 @@ def run_status_text(run: dict | None, campaign: dict | None = None) -> str:
             category = run.get("review_category") or "선택한 카테고리"
             return f"{category} 상품군 승인 대기 중. [{category} 승인] 버튼을 눌러야 주력 상품 유형 분석이 진행됩니다."
         if run.get("waiting_key") == "subtype_colors":
-            from agent_system.orchestrator.tools.category_planning.subtype_selection import guide, color_guide
+            from agent_system.tools.campaign.subtype_selection import guide, color_guide
             options = run.get("subtype_options") or []
             return ("주력 상품 유형 자유 분석 중. 예: 경량패딩 분석해줘, 코트 분석해줘. "
                     "선택 시 유형과 색상 1~3개를 함께 입력하세요. "
@@ -175,7 +175,7 @@ def run_status_text(run: dict | None, campaign: dict | None = None) -> str:
                 return "기획전 페이지 틀 승인 대기 중. 이미지 재표시·수정·재생성·되돌리기 후 [승인]을 누르면 타깃 선정으로 진행합니다."
             return "대표 문구 3안 중 하나를 자연어로 선택해 주세요. 예: 3번으로 할게"
         if step.no == 13 and workflow.name == "trend_planning":
-            from agent_system.orchestrator.tools.campaign_selection import guide
+            from agent_system.tools.content.selling_point_tools import guide
             summary = run.get("campaign_summary")
             return f"{head} — 소구점 선택 대기 중 (2~3개 권장, 후보 범위 내 자유 선택)." if summary else "워크플로 12단계 재실행이 필요합니다."
         return (f"{head} — 선택 대기 중. {base.render(step.instruction, run, campaign)}\n"
@@ -243,7 +243,7 @@ def _run_agent_step(step, run: dict, state) -> dict:
         campaign=state.get("campaign") or {},
     )
     try:
-        from .progress_status import emit_progress, agent_progress
+        from agent_system.orchestrator.tools.progress import emit_progress, agent_progress
         emit_progress(agent_progress(spec.name))
         return normalize_agent_result(spec.name, spec.load_runner()(request))
     except Exception as exc:  # Agent 실패는 그 단계에서 멈추고 '워크플로 계속'으로 다시 시도
@@ -304,18 +304,18 @@ def run_workflow_node(state) -> dict:
     if not workflow or not base.is_active(run):
         return {}
 
-    from .progress_status import emit_progress
+    from agent_system.orchestrator.tools.progress import emit_progress
     emit_progress("🔀 총괄 에이전트 | 기획전 업무 단계 확인 중...")
     steps = workflow.steps()
     index = int(run.get("step_index", 0))
     # R40/R42.6: 연령 제한 모집단에서 검토까지 진행한다. 기존 R39 세션은 유지한다.
-    from agent_system.orchestrator.tools import campaign_target_r39 as target39
+    from agent_system.tools.targeting import prediction_tools as target39
     if target39.active(run) and index < len(steps) and steps[index][1].no >= 17:
         try:
             saved = run.get('campaign_target_r39') or {}
-            from .audience_scope_r426 import current_target
+            from agent_system.tools.targeting.audience_tools import current_target
             if run.get('period_plan'):
-                from .category_planning.analysis_scope_r427 import run_scope
+                from agent_system.tools.campaign.audience_analysis_scope import run_scope
                 run_scope(run)
             if saved and not current_target(saved, campaign, run):
                 raise ValueError('기존 고객 연령 조건 또는 분석 결과가 변경되었습니다. 고객 타깃 다시 선정해줘라고 요청해 주세요.')
@@ -324,7 +324,7 @@ def run_workflow_node(state) -> dict:
             elif saved.get('status') == 'review':
                 answer = target39.proposal_notice(saved) if saved.get('proposal') else target39.scoring_notice(saved)
             else:
-                from . import campaign_target_r40 as target40
+                from agent_system.tools.targeting import segmentation_tools as target40
                 emit_progress("🎯 타깃 선정 | 고객 구매 가능성 예측 중...")
                 saved = target40.score_campaign(campaign, run, root=target39.ROOT)
                 run['campaign_target_r39'] = saved
@@ -346,7 +346,7 @@ def run_workflow_node(state) -> dict:
     # R30: 이번 실행에서 생성된 12단계 소구점 근거만 별도 추적한다.
     selling_point_result = None
     step10_approval_request = None
-    from agent_system.common_tools.report_export import analysis_log as report_log
+    from agent_system.tools.reporting import analysis_log as report_log
     log = list(state.get("analysis_log") or [])
     run["status"] = "running"
     run["waiting_key"] = ""
@@ -371,12 +371,12 @@ def run_workflow_node(state) -> dict:
                 and step.no == 2 and index == 0
                 and (run.get("period_required") or run.get("period_plan") or "겨울" in str(run.get("request", "")))):
             from pathlib import Path
-            from agent_system.orchestrator.tools.category_planning.workflow_bridge import build_category_result
+            from agent_system.tools.campaign.workflow_bridge import build_category_result
             try:
                 safe_run_id = re.sub(r"[^a-zA-Z0-9_-]", "_", str(run["run_id"]))
                 output = Path("audit_output/slack_category_bridge") / safe_run_id
                 if run.get("period_required") and not run.get("period_plan"):
-                    from agent_system.orchestrator.tools.category_planning.period_context import date_prompt
+                    from agent_system.tools.campaign.period_context import date_prompt
                     if not run.get("campaign_dates"):
                         run.update(status="waiting_input", waiting_key="campaign_period")
                         run = base.record_run_event(run, "waiting_input", key="campaign_period", step=1)
@@ -387,18 +387,18 @@ def run_workflow_node(state) -> dict:
                     interpretation = run.get("schedule_interpretation") or {}
                     if interpretation.get("precision") in ("month", "calculated"):
                         plan = {**plan, "schedule_interpretation": dict(interpretation)}
-                    from .category_planning.analysis_scope_r427 import bind_plan
-                    from .audience_scope_r426 import require_scope
+                    from agent_system.tools.campaign.audience_analysis_scope import bind_plan
+                    from agent_system.tools.targeting.audience_tools import require_scope
                     run["period_plan"] = bind_plan(plan, require_scope(run))
                     if "campaign_scope" in run:
-                        from .campaign_scope_r43 import bind_plan as bind_campaign_scope
+                        from agent_system.tools.campaign.scope_tools import bind_plan as bind_campaign_scope
                         run["period_plan"] = bind_campaign_scope(run["period_plan"], run["campaign_scope"])
                 if run.get("period_plan") is not None:
-                    from .category_planning.analysis_scope_r427 import bind_plan
-                    from .audience_scope_r426 import require_scope
+                    from agent_system.tools.campaign.audience_analysis_scope import bind_plan
+                    from agent_system.tools.targeting.audience_tools import require_scope
                     run["period_plan"] = bind_plan(run["period_plan"], require_scope(run))
                     if "campaign_scope" in run:
-                        from .campaign_scope_r43 import bind_plan as bind_campaign_scope
+                        from agent_system.tools.campaign.scope_tools import bind_plan as bind_campaign_scope
                         run["period_plan"] = bind_campaign_scope(run["period_plan"], run["campaign_scope"])
                     result = build_category_result(run.get("request", ""), output, period_plan=run["period_plan"])
                     run["category_period_rows"] = result["rows"]
@@ -425,7 +425,7 @@ def run_workflow_node(state) -> dict:
 
         # 예정 일정은 분석/초안에만 사용한다. 운영 확정 전 외부 실행은 금지한다.
         if workflow.name == "trend_planning" and step.no >= 24 and run.get("period_plan"):
-            from agent_system.orchestrator.tools.category_planning.period_context import execution_schedule_ready
+            from agent_system.tools.campaign.period_context import execution_schedule_ready
             if not execution_schedule_ready(run["period_plan"]):
                 run.update(status="paused", blocked_reason="실제 운영 일자 미확정")
                 sections.append("예상 일정으로 분석과 보고서 작성은 가능하지만 승인 요청·발송은 할 수 없습니다. "
@@ -465,7 +465,7 @@ def run_workflow_node(state) -> dict:
                 run = base.record_run_event(run, "waiting_input", step=16, key="page")
                 break
         if workflow.name == "trend_planning" and step.no == 13:
-            from agent_system.orchestrator.tools.campaign_selection import guide
+            from agent_system.tools.content.selling_point_tools import guide
             summary = run.get("campaign_summary")
             if not summary:
                 run.update(status="paused")
@@ -480,7 +480,7 @@ def run_workflow_node(state) -> dict:
             if base.confirmed_since(campaign, step.selects, run.get("started_at", "")):
                 value = (campaign.get("values") or {}).get(step.selects, "")
                 if workflow.name == "trend_planning" and step.no == 16:
-                    from agent_system.orchestrator.tools.campaign_copy import _selected
+                    from agent_system.tools.content.copy_tools import _selected
                     chosen = _selected(value)
                     package = run.get("copy_package") or {}
                     matching = next((c for c in package.get("candidates") or []
@@ -508,7 +508,7 @@ def run_workflow_node(state) -> dict:
                 # 8~9단계 상품 ID 검증 후 같은 턴에서 승인 요청을 생성한다.
                 # 실패할 경우 승인 버튼을 만들지 않고 검증 오류를 안내한다.
                 try:
-                    from agent_system.orchestrator.tools.category_planning.step10_confirmation import build_step10_request
+                    from agent_system.tools.campaign.category_confirmation import build_step10_request
                     step10_approval_request = build_step10_request(run)
                     # 승인 요청 본문과 Slack 버튼이 이미 표시되므로 중복 텍스트를 추가하지 않는다.
                 except ValueError as exc:
@@ -550,9 +550,9 @@ def run_workflow_node(state) -> dict:
         # CART_SIGNAL_VERIFIED_PRODUCT_SEARCH_V1
         if (workflow.name == "trend_planning" and step.no == 5 and run.get("review_category")
                 and run.get("period_plan")):
-            from agent_system.orchestrator.tools.category_planning.period_context import build_period_product_result
+            from agent_system.tools.campaign.period_context import build_period_product_result
             try:
-                from .category_planning.analysis_scope_r427 import run_scope
+                from agent_system.tools.campaign.audience_analysis_scope import run_scope
                 run_scope(run)
                 emit_progress("🛍️ 상품 분석 | 기간별 구매 실적 비교 중...")
                 result = build_period_product_result(run["review_category"], run["period_plan"], bool(run.get("subtype_flow")))
@@ -567,7 +567,7 @@ def run_workflow_node(state) -> dict:
                 result = {"final_answer": "월 단위 상품 분석 실패", "error": f"{type(exc).__name__}: {exc}"}
         elif workflow.name == "trend_planning" and step.no in (6, 11):
             from agent_system.common_tools.external_data.category_market import build_category_market
-            from agent_system.orchestrator.tools.category_synthesis import market_view, render_market
+            from agent_system.tools.campaign.category_synthesis import market_view, render_market
             try:
                 selected_category = (run.get("review_category") if step.no == 6 else (campaign.get("values") or {}).get("category"))
                 saved = run.get("category_market") or {}
@@ -585,7 +585,7 @@ def run_workflow_node(state) -> dict:
         elif local_copy:
             from agent_system.agents.content_generation_agent import generate_candidates
             from agent_system.agents.validation_agent import validate_candidates
-            from agent_system.orchestrator.tools.campaign_copy import render_options
+            from agent_system.tools.content.copy_tools import render_options
             try:
                 summary = run.get("campaign_summary") or {}
                 if step.no == 14:
@@ -600,7 +600,7 @@ def run_workflow_node(state) -> dict:
                 result = {"final_answer": "대표 문구 생성 또는 검증 실패", "error": str(exc)}
         elif local_step12:
             from agent_system.agents.content_generation_agent import build_summary
-            from agent_system.orchestrator.tools.campaign_selection import ids_from
+            from agent_system.tools.content.selling_point_tools import ids_from
             from agent_system.tools.product_tools import get_product_details
             try:
                 result = build_summary(run, campaign, get_product_details(ids_from(campaign)))
@@ -617,7 +617,7 @@ def run_workflow_node(state) -> dict:
             from agent_system.agents.reporting_agent import build_category_summary
             try:
                 if run.get("period_plan"):
-                    from .category_planning.analysis_scope_r427 import run_scope
+                    from agent_system.tools.campaign.audience_analysis_scope import run_scope
                     run_scope(run)
                 result = build_category_summary(run["review_category"], run.get("hm_category_snapshot"),
                                                 run.get("category_market"), state["turn_id"],
@@ -627,9 +627,9 @@ def run_workflow_node(state) -> dict:
                     # 5단계에 이미 출력된 기간 안내와 핵심·사전 구매 실적을 7단계에서 중복하지 않는다.
                     run["category_synthesis"]["period_comparison"] = run["hm_period_comparison"]
                 if run.get("subtype_flow"):
-                    from agent_system.orchestrator.tools.category_planning.subtype_selection import rank_options, guide
-                    from agent_system.orchestrator.tools.category_planning.subtype_selection import review_options
-                    from agent_system.orchestrator.tools.category_planning.subtype_selection import collect_musinsa_subtype_evidence
+                    from agent_system.tools.campaign.subtype_selection import rank_options, guide
+                    from agent_system.tools.campaign.subtype_selection import review_options
+                    from agent_system.tools.campaign.subtype_selection import collect_musinsa_subtype_evidence
                     inventory = run.get("subtype_inventory") or {}
                     emit_progress("🔎 시장 분석 | 세부 상품 유형별 시장 근거 확인 중...")
                     market_evidence = collect_musinsa_subtype_evidence(run["review_category"], inventory.keys(), **({"product_gender": run["campaign_scope"]["product_gender"]} if "campaign_scope" in run else {}))
@@ -657,7 +657,7 @@ def run_workflow_node(state) -> dict:
                 result = {"final_answer": "9단계 상품 정리 실패", "error": f"{type(exc).__name__}: {exc}"}
         elif step.no == 8 and stage.key == "s1_product_selection":
             # LLM의 상품 조회 여부와 무관하게 실제 H&M DB 조회로 8단계 후보 생성
-            from agent_system.orchestrator.tools.category_planning.verified_products import build_verified_step8
+            from agent_system.tools.campaign.product_selection_tools import build_verified_step8
             try:
                 reviewed_category = str(run.get("review_category") or run.get("current_review_category") or
                                         (campaign.get("values") or {}).get("category") or "").strip()
@@ -668,16 +668,16 @@ def run_workflow_node(state) -> dict:
                 else:
                     selection = {}
                 if run.get("period_plan"):
-                    from .category_planning.analysis_scope_r427 import run_scope
+                    from agent_system.tools.campaign.audience_analysis_scope import run_scope
                     run_scope(run)
                     selection["period_plan"] = run["period_plan"]
                 elif run.get('request'):
-                    from .audience_scope_r426 import require_scope
+                    from agent_system.tools.targeting.audience_tools import require_scope
                     selection['audience'] = require_scope(run)
                 emit_progress("🛍️ 상품 분석 | 실제 상품 후보 및 구매 기록 조회 중...")
                 result = build_verified_step8(reviewed_category, **selection)
                 # CART_SIGNAL_PRODUCT_EVIDENCE_V1
-                from agent_system.orchestrator.tools.category_planning.product_evidence import enrich_verified_result
+                from agent_system.tools.campaign.product_evidence import enrich_verified_result
                 result = enrich_verified_result(result, reviewed_category, str(run.get("run_id", "unknown")), include_chart=False, include_naver=False)
             except Exception as exc:
                 result = {"final_answer": "8단계 H&M 상품 조회에 실패했습니다.",
@@ -687,7 +687,7 @@ def run_workflow_node(state) -> dict:
         # CART_SIGNAL_CANDIDATE_GATE_V1
         # 8단계가 실제 Tool 응답에 나온 H&M 상품 ID를 반환했는지 검증
         if step.no == 8 and stage.key == "s1_product_selection":
-            from agent_system.orchestrator.tools.category_planning.candidate_gate import gate_result
+            from agent_system.validation.candidate_gate import gate_result
             emit_progress("🔍 검증 | 실제 상품 후보 근거 확인 중...")
             valid, candidate_ids = gate_result(result)
             if not valid:
@@ -717,8 +717,8 @@ def run_workflow_node(state) -> dict:
         # 11단계: 랭킹 상품명·성별 정보로 관련 표본을 선별하고 리뷰는 그 상품에 한정한다.
         # 전체 카테고리 통계는 시장 snapshot에 별도로 보존한다.
         if workflow.name == "trend_planning" and step.no == 11 and not result.get("error"):
-            from agent_system.orchestrator.tools.campaign_selection import review_brief
-            from agent_system.orchestrator.tools.musinsa_ranked_evidence import (load_ranked_evidence, render_ranked)
+            from agent_system.tools.content.selling_point_tools import review_brief
+            from agent_system.tools.campaign.musinsa_ranked_evidence import load_ranked_evidence, render_ranked
             market = dict(run.get("category_market") or {})
             subtype = ((campaign.get("values") or {}).get("subtype") or run.get("selected_subtype")
                        or (campaign.get("values") or {}).get("category"))
@@ -768,12 +768,12 @@ def run_workflow_node(state) -> dict:
             sections.append("이 단계에서 멈춥니다. 아래 [다시 시도] 버튼으로 다시 시도할 수 있습니다.")
             break
         if workflow.name == "trend_planning" and step.no == 5 and run.get("review_category") and run.get("period_plan"):
-            from agent_system.orchestrator.tools.category_synthesis import capture_hm
+            from agent_system.tools.campaign.category_synthesis import capture_hm
             run["hm_category_snapshot"] = capture_hm(result, run["review_category"])
             run["hm_period_comparison"] = result["period_comparison"]
             run["subtype_inventory"] = result["subtype_inventory"]
         elif workflow.name == "trend_planning" and step.no == 5 and run.get("review_category"):
-            from agent_system.orchestrator.tools.category_synthesis import capture_hm, _fallback_hm
+            from agent_system.tools.campaign.category_synthesis import capture_hm, _fallback_hm
             snapshot = capture_hm(result, run["review_category"])
             if not (snapshot.get("colour_counts") or snapshot.get("style_tag_counts")):
                 try:
@@ -783,10 +783,10 @@ def run_workflow_node(state) -> dict:
                     sections.append(f"5단계 구조화 집계 미확인 ({type(exc).__name__}). 7단계에서 추정하지 않습니다.")
             run["hm_category_snapshot"] = snapshot
             if run.get("subtype_flow"):
-                from agent_system.orchestrator.tools.category_planning.subtype_selection import build_inventory
-                from agent_system.orchestrator.tools.category_planning.verified_products import load_purchase_inputs
+                from agent_system.tools.campaign.subtype_selection import build_inventory
+                from agent_system.tools.campaign.product_selection_tools import load_purchase_inputs
                 try:
-                    from .audience_scope_r426 import require_scope, label
+                    from agent_system.tools.targeting.audience_tools import require_scope, label
                     age = require_scope(run)
                     articles, purchases = load_purchase_inputs(audience=age)
                     run["subtype_inventory"] = build_inventory(run["review_category"], articles, purchases)
@@ -931,7 +931,7 @@ def start_run(workflow_name: str, request: str, campaign: dict | None, previous_
     if workflow is None:
         return {}, f"등록되지 않은 워크플로입니다: {workflow_name}"
     if workflow_name == 'trend_planning':
-        from .campaign_scope_r43 import unsupported_scope
+        from agent_system.tools.campaign.scope_tools import unsupported_scope
         reason = unsupported_scope(request)
         if reason:
             return {}, reason
@@ -945,13 +945,13 @@ def start_run(workflow_name: str, request: str, campaign: dict | None, previous_
     parent = (previous_run or {}).get("run_id", "") if (previous_run or {}).get("workflow") == workflow.parent else ""
     run = base.record_run_event(base.new_run(workflow, request, parent_run_id=parent), "run_started")
     if workflow_name == "trend_planning":
-        from agent_system.orchestrator.tools.category_planning.period_context import interpret_schedule
+        from agent_system.tools.campaign.period_context import interpret_schedule
         run["period_required"] = True
-        from .campaign_season import explicit_seasons
+        from agent_system.tools.campaign.scope_tools import explicit_seasons
         run['marketing_seasons'] = explicit_seasons(request)
-        from .campaign_scope_r43 import parse_scope as parse_campaign_scope
+        from agent_system.tools.campaign.scope_tools import parse_scope as parse_campaign_scope
         run['campaign_scope'] = parse_campaign_scope(request)
-        from .audience_scope_r426 import initial_scope
+        from agent_system.tools.targeting.audience_tools import initial_scope
         scope = initial_scope(run)
         if scope is not None:
             run['target_audience'] = scope
@@ -973,7 +973,7 @@ def handle_command(message: str, run: dict | None, campaign: dict | None) -> tup
         return "", None, False
     if (run.get("period_required") and run.get("waiting_key") == "campaign_period"
             and not (CANCEL_COMMAND.search(message) or CONTINUE_COMMAND.search(message) or STATUS_COMMAND.search(message))):
-        from agent_system.orchestrator.tools.category_planning.period_context import date_prompt, interpret_schedule
+        from agent_system.tools.campaign.period_context import date_prompt, interpret_schedule
         try:
             interpreted = interpret_schedule(message)
             # 이전 버전의 일정 확인 대기 Run도 재개할 수 있다.
@@ -984,7 +984,7 @@ def handle_command(message: str, run: dict | None, campaign: dict | None) -> tup
         if not interpreted:
             return date_prompt(run), None, False
         if 'campaign_scope' in run and re.search(r'여성|남성|남자|여자|남녀|공용|키즈|아동|온라인|오프라인|매장|유니섹스', message):
-            from .campaign_scope_r43 import parse_scope as parse_campaign_scope
+            from agent_system.tools.campaign.scope_tools import parse_scope as parse_campaign_scope
             try:
                 # 날짜 답변에 명시된 조건만 비교한다. 미명시는 기존 범위를 유지한다.
                 new = parse_campaign_scope(message)
@@ -998,7 +998,7 @@ def handle_command(message: str, run: dict | None, campaign: dict | None) -> tup
         dates = interpreted["dates"]
         revised = dict(run, campaign_dates=dates, schedule_interpretation=interpreted,
                        period_proposal=None, status="running", waiting_key="", blocked_reason="")
-        from .campaign_season import explicit_seasons
+        from agent_system.tools.campaign.scope_tools import explicit_seasons
         seasons = explicit_seasons(message)
         if seasons:
             revised['marketing_seasons'] = seasons
@@ -1037,7 +1037,7 @@ def handle_command(message: str, run: dict | None, campaign: dict | None) -> tup
         revised = dict(run, report_draft={"status": "review", "revision": 1, "text": report, "target_verified": False, "history": []})
         return report, base.record_run_event(revised, "provisional_report_drafted", target_verified=False), False
     # 보고서 수정은 새 SQL 조회가 아닌 현재 Run의 확정 근거만 사용한다.
-    from agent_system.orchestrator.tools.provisional_report import is_report_revision
+    from agent_system.tools.reporting.campaign_report_tools import is_report_revision
     from agent_system.agents.reporting_agent import revise_draft
     if is_report_revision(message):
         workflow, _, step = current_step(run)
@@ -1079,8 +1079,8 @@ def handle_command(message: str, run: dict | None, campaign: dict | None) -> tup
             and 4 <= step.no <= 10
             and run.get("status") in ("waiting_input", "blocked", "paused")
             and not base.confirmed_since(campaign, "products", run.get("started_at", ""))):
-        from agent_system.orchestrator.tools.category_planning.review_selection import parse_category_review, parse_category_confirmation
-        from agent_system.orchestrator.tools.category_planning.review_selection import CATEGORIES
+        from agent_system.tools.campaign.selection_request_tools import parse_category_review, parse_category_confirmation
+        from agent_system.tools.campaign.selection_request_tools import CATEGORIES
         confirmation = parse_category_confirmation(message)
         category = parse_category_review(message)
         if run.get("waiting_key") == "category_decision" and message.strip() in (
@@ -1104,7 +1104,7 @@ def handle_command(message: str, run: dict | None, campaign: dict | None) -> tup
             revised = dict(run, category_confirmed=True, blocked_reason="", category_decision_token="")
             revised = base.record_run_event(revised, "category_confirmed", category=confirmation)
             if revised.get("subtype_flow"):
-                from agent_system.orchestrator.tools.category_planning.subtype_selection import guide
+                from agent_system.tools.campaign.subtype_selection import guide
                 revised.update(status="waiting_input", waiting_key="subtype_colors", preview_subtype="", selected_subtype="", selected_colors=[])
                 options = revised.get("subtype_options") or []
                 return (f"■ 상품군 승인 완료: {confirmation}\n"
@@ -1120,7 +1120,7 @@ def handle_command(message: str, run: dict | None, campaign: dict | None) -> tup
         # 이미 대분류가 확정됐으면 동일 카테고리 결정 문구로 분석을 반복하지 않는다.
         if (confirmation and confirmation == run.get("review_category")
                 and run.get("category_confirmed") and run.get("waiting_key") == "subtype_colors"):
-            from agent_system.orchestrator.tools.category_planning.subtype_selection import guide
+            from agent_system.tools.campaign.subtype_selection import guide
             return "상품군은 이미 확정됐습니다. 주력 상품 유형 비교는 '주력 상품 유형 비교 다시 보여줘'로 다시 볼 수 있습니다.", None, False
         # 10단계는 대분류 결정이 아니라 상품 목록 승인 단계다.
         if step.no == 10 and run.get("status") == "waiting_input":
@@ -1152,8 +1152,8 @@ def handle_command(message: str, run: dict | None, campaign: dict | None) -> tup
     if (run.get("waiting_key") == "subtype_colors" and run.get("status") == "waiting_input"
             and run.get("category_confirmed")
             and not (CANCEL_COMMAND.search(message) or STATUS_COMMAND.search(message) or CONTINUE_COMMAND.search(message))):
-        from agent_system.orchestrator.tools.category_planning.subtype_selection import parse_selection, guide, color_guide
-        from agent_system.orchestrator.tools.category_planning.exploration_r28 import requested_subtype_review, render_subtype_review
+        from agent_system.tools.campaign.subtype_selection import parse_selection, guide, color_guide
+        from agent_system.tools.campaign.selection_request_tools import requested_subtype_review, render_subtype_review
         options = run.get("subtype_options") or []
         # 분석 요청은 절대 확정/선택 상태를 변경하지 않는다.
         reviewed = requested_subtype_review(message, options)

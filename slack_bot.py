@@ -372,7 +372,7 @@ def _is_user_facing_error(result: dict) -> bool:
 
     예: 수집 중이라 잠긴 데이터 출처 → "잠시 후 다시 시도" 안내를 Slack에 그대로 전달
     """
-    from agent_system.common_tools.execution_tools.data_tools import SOURCE_UNAVAILABLE_PREFIX
+    from agent_system.tools.general.data_tools import SOURCE_UNAVAILABLE_PREFIX
 
     return str(result.get("error") or "").startswith(SOURCE_UNAVAILABLE_PREFIX)
 
@@ -570,7 +570,7 @@ class SlackBridge:
     def _r424_file_batch_run(self,client,event,jobs):
         """첨부 처리 본문. 실패하면 예외 이름을, 성공하면 None을 돌려줍니다."""
         from interfaces.slack.report_finalize import process_uploaded_png
-        from agent_system.approval_demo import recipient_flow as r, delivery_r42 as d
+        from agent_system.tools.execution import recipient_tools as r; from agent_system.tools.execution import attachment_tools as d
         question = re.sub(r'<@[^>]+>', '', str(event.get('text') or '')).strip()
         kwargs=dict(channel=event['channel'],thread_ts=event.get('thread_ts') or event.get('ts'))
         try:
@@ -763,7 +763,7 @@ class SlackBridge:
                     # 화면 변경만 수행한다. Graph.invoke, 고객 재분석, 승인 상태 변경 없음.
                     try:
                         from agent_system.orchestrator.graph import get_graph, pending_interrupt
-                        from interfaces.slack.target_review_r422 import toggle_blocks
+                        from interfaces.slack.target_review import toggle_blocks
                         message_key = (event['channel'], parsed['message_ts'])
                         graph = get_graph()
                         snap = graph.get_state({'configurable':{'thread_id':_current_session}})
@@ -1099,7 +1099,7 @@ class SlackBridge:
         try:
             # 대화 기억(멀티턴)을 위해 Slack 이벤트도 함께 넘깁니다.
             # CART_SIGNAL_PROGRESS_V1: 같은 작업 스레드에서 Agent 단계별 Slack 상태 갱신
-            from agent_system.orchestrator.tools.progress_status import progress_scope, emit_progress
+            from agent_system.orchestrator.tools.progress import progress_scope, emit_progress
             from agent_system.common_tools.decision_log import scope as _decision_scope, log_decision as _log_decision
             with progress_scope(lambda text: self._set_status(client, event, status_ts, text)), _decision_scope() as _decision:
                 emit_progress("🧭 총괄 에이전트 | 요청 및 대화 맥락 확인 중...")
@@ -1328,10 +1328,10 @@ class SlackBridge:
             post_buttons(client,event,choose=True)
         if result.get("r424_mail_review"):
             from agent_system.agents.campaign_execution_agent import post_buttons
-            from agent_system.approval_demo.recipient_flow import _read_state
+            from agent_system.tools.execution.recipient_tools import _read_state
             post_buttons(client,event,_read_state(self.base_dir,event)["pending"])
         if confirmation:
-            from agent_system.approval_demo.recipient_flow import _thread
+            from agent_system.tools.execution.recipient_tools import _thread
             import json as _json
             try:
                 value = {'nonce': confirmation['nonce'], 'thread': _thread(event),
@@ -1526,9 +1526,7 @@ def main():
     # LangGraph
     # =====================================================
 
-    from agent_system.specialized_agents.general_analysis_agent import (
-        get_general_analysis_graph,
-    )
+    from agent_system.agents.general_analysis_agent import get_general_analysis_graph
 
     # 분석 그래프를 먼저 불러와 import 오류를 시작 시점에 확인합니다.
     get_general_analysis_graph()
@@ -1586,7 +1584,7 @@ def main():
         # CART_SIGNAL_R32_INTEGRATED: 모든 CART_SIGNAL 버튼은 승인자/메일 라우터보다 먼저 처리합니다.
         # 일반 채팅과 cartrecipient_* 이메일 승인 버튼의 동작은 변경하지 않습니다.
         if (event.get('cart_signal_action') or {}).get('type') == 'final_page_review':
-            from agent_system.orchestrator.tools import campaign_page_final_r428 as final428
+            from agent_system.tools.content import page_render_tools as final428
             try:
                 snapshot = conversation_graph.get_state({'configurable':{'thread_id':_active_id}})
                 values = getattr(snapshot,'values',None) or {}
@@ -1598,7 +1596,7 @@ def main():
                 _slack_reason("완성본 검토 버튼 처리 실패 → 최신 완성본 재조회 안내")
                 return {'turn_type':'chitchat','final_answer':'완성본 검토 상태를 확인할 수 없습니다. 최신 완성본을 다시 조회해 주세요.','completed_steps':[]}
         if "cart_signal_action" in event:
-            from agent_system.orchestrator.tools.button_dispatch_r32 import dispatch_cart_signal_button
+            from interfaces.slack.button_dispatch import dispatch_cart_signal_button
             from env.model_settings import get_request_config
 
             def _run_cart_button(action):
@@ -1682,11 +1680,11 @@ def main():
         except Exception:
             _target_campaign = {}
         # R39: 기획전 승인 이후의 타깃/보고서 요청을 레거시 시연 라우터보다 우선한다.
-        from agent_system.orchestrator.tools import campaign_target_r39 as target39
-        from agent_system.approval_demo import recipient_flow as recipient39
+        from agent_system.tools.targeting import prediction_tools as target39
+        from agent_system.tools.execution import recipient_tools as recipient39
         _target_run = (_target_values.get('workflow_run') or {}) if '_target_values' in locals() else {}
-        from agent_system.orchestrator.tools import campaign_page_final_r428 as final428
-        from interfaces.slack.target_review_r422 import evidence_request, replay
+        from agent_system.tools.content import page_render_tools as final428
+        from interfaces.slack.target_review import evidence_request, replay
         prior_messages = (_target_values.get('messages') or []) if '_target_values' in locals() else []
         previous = str(getattr(prior_messages[-1], 'content', '')) if prior_messages else ''
         try:
@@ -1706,7 +1704,7 @@ def main():
                 or re.search(r'(?:PDF|피디에프|최종본)\s*(?:으로|로)?\s*(?:완성|변환|만들어)',str(question),re.I)):
             _slack_reason("PDF 변환 요청 → 수정한 Word 파일 첨부 필요 안내")
             return {'turn_type':'chitchat','final_answer':'수정한 Word 파일을 첨부해 주세요. 첨부한 파일을 PDF로 변환합니다.','completed_steps':[]}
-        from agent_system.orchestrator.tools import audience_scope_r426 as audience426
+        from agent_system.tools.targeting import audience_tools as audience426
         if (_target_run.get('workflow') == 'trend_planning' and _target_run.get('status') != 'cancelled'
                 and (audience426.age_change_request(question) or audience426.reselection_request(question) or audience426.confirmation_request(question)
                      or (target39.target_request(question) and (_target_run.get('campaign_target_r39') or {}).get('policy') == 'r40_v1'
@@ -1723,11 +1721,11 @@ def main():
                 question=q, thread_id=_active_id, llm_config=get_request_config().public(), graph=conversation_graph,
                 action=event.get('cart_signal_action'), metadata={'source':'slack','slack_channel':event.get('channel',''),'slack_user':event.get('user','')}))
         if target39.in_campaign(_target_run) or target39.delivery_allowed(_target_run):
-            from agent_system.approval_demo.mail_copy_r424 import is_edit
+            from agent_system.tools.execution.mail_copy_tools import is_edit
             selected_for_mail=target39.confirmed_for_report(_target_run,_target_campaign)
             if selected_for_mail and is_edit(question) and not re.search(r'고객군|세그먼트|핵심\s*타깃|교차판매|재활성화',str(question)):
                 _slack_reason("사내 메일 문구 수정 요청")
-                from agent_system.approval_demo.session_r424 import resolve
+                from agent_system.tools.execution.delivery_session import resolve
                 from agent_system.agents.campaign_execution_agent import revise_mail
                 try:
                     resolve(BASE_DIR,event,target39.email_summary(_target_run,selected_for_mail))
@@ -1738,11 +1736,11 @@ def main():
             if recipient39.MAIL_INTENT.search(str(question)) and (recipient39.ROLE_PATTERN.search(str(question)) or '메일' in question or '발송' in question):
                 _slack_reason("사내 메일(팀장 보고) 발송 요청 → 보고서·수신자 확인")
                 selected39 = target39.confirmed_for_report(_target_run, _target_campaign)
-                from agent_system.orchestrator.tools.campaign_copy_r41 import approved as copy41_approved
+                from agent_system.tools.content.segment_copy_tools import approved as copy41_approved
                 if selected39 and selected39.get('policy') == 'r40_v1' and not copy41_approved(_target_run, _target_campaign):
                     return {'turn_type':'chitchat','final_answer':'고객군별 문구를 승인하고 새 보고서를 생성해 주세요. 이메일은 발송하지 않았습니다.','completed_steps':[]}
                 if selected39:
-                    from agent_system.approval_demo.session_r424 import resolve
+                    from agent_system.tools.execution.delivery_session import resolve
                     try: resolve(BASE_DIR,event,target39.email_summary(_target_run,selected39))
                     except ValueError as exc: return {'turn_type':'chitchat','final_answer':str(exc),'completed_steps':[]}
                 if not selected39 or not recipient39.matches_campaign_report(BASE_DIR, event, target39.email_summary(_target_run, selected39)):
@@ -1752,14 +1750,14 @@ def main():
                 recipient_result = execution_agent.start_recipient_confirmation(question, event, BASE_DIR)
                 if recipient_result is not None:
                     return recipient_result
-            from agent_system.orchestrator.tools.target_start_r38 import target_start_intent
-            from agent_system.orchestrator.tools.campaign_page import is_page_preview_replay_request
+            from agent_system.orchestrator.tools.target_start import target_start_intent
+            from agent_system.tools.content.page_preview_tools import is_page_preview_replay_request
             from agent_system.orchestrator.tools.report import detect
             try:
                 size_request = target39.parse_k(question) is not None
             except ValueError:
                 size_request = True
-            from agent_system.orchestrator.tools.campaign_copy_r41 import is_request as segment_copy_request
+            from agent_system.tools.content.segment_copy_tools import is_request as segment_copy_request
             if (segment_copy_request(question) or target39.target_request(question) or (target39.active(_target_run) and target_start_intent(question)) or size_request
                     or target39.target_result_request(question) or is_page_preview_replay_request(question) or detect(question)):
                 from env.model_settings import get_request_config
@@ -1875,14 +1873,14 @@ def main():
 
     def resolve_report_event(event):
         from agent_system.orchestrator.tools.analysis_sessions import current
-        from agent_system.orchestrator.tools import campaign_target_r39 as target
-        from agent_system.approval_demo.session_r424 import resolve
+        from agent_system.tools.targeting import prediction_tools as target
+        from agent_system.tools.execution.delivery_session import resolve
         event.setdefault('channel_type','im' if str(event.get('channel','')).startswith('D') else 'channel')
         snapshot=conversation_graph.get_state({'configurable':{'thread_id':current(build_slack_thread_id(event))}})
         vals=getattr(snapshot,'values',{}) or {}
         run=vals.get('workflow_run') or {}
         if run.get('workflow')!='trend_planning':
-            from agent_system.approval_demo.recipient_flow import _read_state
+            from agent_system.tools.execution.recipient_tools import _read_state
             if _read_state(BASE_DIR,event).get('target',{}).get('kind')=='r39':
                 raise ValueError('이전 기획전의 파일 상태는 현재 분석에서 사용할 수 없습니다.')
             return event  # 일반 보고서 PDF 변환 호환
@@ -2074,7 +2072,7 @@ def main():
             def _job():
                 import json as _json
                 from agent_system.agents.campaign_execution_agent import confirm_recipient
-                from agent_system.approval_demo.recipient_flow import _thread
+                from agent_system.tools.execution.recipient_tools import _thread
                 try:
                     action = (body.get('actions') or [{}])[0]
                     value = _json.loads(action.get('value') or '{}')
@@ -2086,8 +2084,8 @@ def main():
                             action.get('action_id') not in ('cartrecipient_yes', 'cartrecipient_no','cartrecipient_send','cartrecipient_cancel','cartrecipient_pick_MANAGER','cartrecipient_pick_TEAM_LEADER','cartrecipient_pick_ASSISTANT_MANAGER','cartrecipient_pick_STAFF')):
                         message = '다른 사용자 또는 다른 스레드의 버튼입니다. 이메일은 전송하지 않았습니다.'
                     else:
-                        from agent_system.approval_demo.recipient_flow import _read_state
-                        from agent_system.orchestrator.tools import campaign_target_r39 as target39
+                        from agent_system.tools.execution.recipient_tools import _read_state
+                        from agent_system.tools.targeting import prediction_tools as target39
                         stored = _read_state(BASE_DIR, evt)
                         saved = stored.get('target') or {}
                         if saved.get('kind')=='r39' and (saved.get('owner') != user or saved.get('channel',channel)!=channel):
@@ -2103,7 +2101,7 @@ def main():
                             values = getattr(snapshot, 'values', {}) or {}
                             run = values.get('workflow_run') or {}
                             selected = target39.confirmed_for_report(run, values.get('campaign') or {}) if target39.delivery_allowed(run) else None
-                            from agent_system.orchestrator.tools.campaign_copy_r41 import approved as copy41_approved
+                            from agent_system.tools.content.segment_copy_tools import approved as copy41_approved
                             if selected and selected.get('policy') == 'r40_v1' and (not copy41_approved(run, values.get('campaign') or {}) or saved.get('segment_copy_hash') != target39.email_summary(run, selected).get('segment_copy_hash')):
                                 client.chat_postMessage(channel=channel, thread_ts=value.get('thread_ts'), text='승인된 고객군별 문구와 보고서가 일치하지 않습니다. 이메일은 전송하지 않았습니다.')
                                 return
@@ -2116,7 +2114,7 @@ def main():
                             except ValueError as exc:
                                 client.chat_postMessage(channel=channel,thread_ts=value.get('thread_ts'),text=str(exc))
                                 return
-                        from agent_system.approval_demo.delivery_r42 import ROLE_KEYS
+                        from agent_system.tools.execution.attachment_tools import ROLE_KEYS
                         from agent_system.agents.campaign_execution_agent import prepare_send, post_buttons
                         action_id = action['action_id']
                         if action_id.startswith('cartrecipient_pick_'):

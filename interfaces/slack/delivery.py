@@ -3,7 +3,7 @@
 에이전트가 아니라 출력 계층입니다. LLM 판단 없이, 이미 만들어진 결과(final_answer·그래프·표)를
 Slack 형식에 맞춰 보냅니다. FastAPI 쪽 출력은 backend/services/chat_service.py가 맡습니다.
 
-- 결과 CSV 만들기: 공통 Tool agent_system/common_tools/execution_tools/output_tools.py
+- 결과 CSV 만들기: 공통 Tool agent_system/tools/general/output_tools.py
 - 메시지 정리: interfaces/slack/message_policy.py · 표 서식: interfaces/slack/table_formatter.py
 """
 
@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 
-from agent_system.common_tools.execution_tools.output_tools import prepare_extra_csvs, prepare_result_csv
+from agent_system.tools.general.output_tools import prepare_extra_csvs, prepare_result_csv
 from interfaces.slack.table_formatter import split_text_and_tables
 
 

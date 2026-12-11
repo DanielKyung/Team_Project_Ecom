@@ -1,0 +1,1080 @@
+[
+ {
+  "id": "I01",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "생략·맥락없음",
+  "intent": "chitchat",
+  "request": "Top 5로",
+  "origin": "v3 P02"
+ },
+ {
+  "id": "I02",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "생략·맥락없음",
+  "intent": "chitchat",
+  "request": "그거 막대그래프로 바꿔줘",
+  "origin": "v3 P03"
+ },
+ {
+  "id": "I03",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "값 질문",
+  "intent": "chitchat",
+  "request": "카테고리 아직 안 정했지?",
+  "origin": "v3 P04"
+ },
+ {
+  "id": "I04",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "대상 불명",
+  "intent": "chitchat",
+  "request": "분석 하나 해줘",
+  "origin": "v3 P09"
+ },
+ {
+  "id": "I05",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "부정·보류",
+  "intent": "chitchat",
+  "request": "확정은 아직 하지 말자, 좀 더 고민해볼게",
+  "origin": "v3 P10"
+ },
+ {
+  "id": "I06",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "기능 한계",
+  "intent": "chitchat",
+  "request": "내일 서울 비 와?",
+  "origin": "v3 P07"
+ },
+ {
+  "id": "I07",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "부정·보류",
+  "intent": "chitchat",
+  "request": "코트로 확정할지 말지 고민 중이야"
+ },
+ {
+  "id": "I08",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "값 질문",
+  "intent": "chitchat",
+  "request": "카테고리 코트였나?"
+ },
+ {
+  "id": "I09",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "analysis↔workflow",
+  "intent": "analysis",
+  "request": "니트 구매 추이 보여줘",
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 A02"
+ },
+ {
+  "id": "I10",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "analysis↔decision",
+  "intent": "analysis",
+  "request": "니트로 할지 코트로 할지 판매 데이터로 비교해줘",
+  "expected_route": [
+   "general_analysis",
+   "product_analysis"
+  ],
+  "origin": "v3 A04"
+ },
+ {
+  "id": "I11",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "부정·보류",
+  "intent": "analysis",
+  "request": "확정하지 말고 니트 판매량만 먼저 보여줘",
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 A05"
+ },
+ {
+  "id": "I12",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "예측 요청",
+  "intent": "analysis",
+  "request": "다음 달 니트 구매확률 예측해줘",
+  "origin": "v3 A06"
+ },
+ {
+  "id": "I13",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "외부 데이터",
+  "intent": "analysis",
+  "request": "무신사 리뷰에서 경량패딩 불만이 뭐가 많아?",
+  "expected_route": [
+   "market_analysis"
+  ],
+  "origin": "v3 A07"
+ },
+ {
+  "id": "I14",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "채널 비교",
+  "intent": "analysis",
+  "request": "온라인이랑 매장 중 어디서 더 많이 사?",
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 A09"
+ },
+ {
+  "id": "I15",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "analysis↔workflow",
+  "intent": "analysis",
+  "request": "주력 상품 후보 3개만 데이터로 뽑아줘",
+  "expected_route": [
+   "product_analysis"
+  ],
+  "origin": "v3 A10"
+ },
+ {
+  "id": "I16",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "구어체",
+  "intent": "analysis",
+  "request": "니트 판매량 ㄱㄱ",
+  "expected_route": [
+   "general_analysis"
+  ]
+ },
+ {
+  "id": "I17",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "부정·보류",
+  "intent": "analysis",
+  "request": "기획전 전체 진행은 말고 니트 월별 추이만",
+  "expected_route": [
+   "general_analysis"
+  ]
+ },
+ {
+  "id": "I18",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "부정·보류",
+  "intent": "analysis",
+  "request": "확정은 나중에, 일단 코트랑 패딩 판매 비교부터",
+  "expected_route": [
+   "general_analysis",
+   "product_analysis"
+  ]
+ },
+ {
+  "id": "I19",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "라우팅",
+  "intent": "analysis",
+  "request": "브라운이랑 네이비 경량패딩 후보 구매 비교해줘",
+  "expected_route": [
+   "product_analysis"
+  ]
+ },
+ {
+  "id": "I20",
+  "group": "independent",
+  "axis": "의도 경계 판단",
+  "category": "라우팅",
+  "intent": "analysis",
+  "request": "20대 여성 중 니트 살 만한 고객 뽑아줘",
+  "expected_route": [
+   "targeting"
+  ]
+ },
+ {
+  "id": "I21",
+  "group": "independent",
+  "axis": "확정값 추출",
+  "category": "동사 없음",
+  "intent": "decision",
+  "request": "테마는 따뜻한 출근룩",
+  "updates_contains": {
+   "theme": [
+    "출근룩"
+   ]
+  },
+  "origin": "v3 D04"
+ },
+ {
+  "id": "I22",
+  "group": "independent",
+  "axis": "확정값 추출",
+  "category": "대체 표현",
+  "intent": "decision",
+  "request": "니트 말고 코트로 할게",
+  "updates_contains": {
+   "category": [
+    "코트"
+   ]
+  },
+  "origin": "v3 D05"
+ },
+ {
+  "id": "I23",
+  "group": "independent",
+  "axis": "확정값 추출",
+  "category": "복수 값",
+  "intent": "decision",
+  "request": "주력 카테고리 코트, 타깃 20대로 정리하자",
+  "updates_contains": {
+   "category": [
+    "코트"
+   ],
+   "target": [
+    "20"
+   ]
+  },
+  "origin": "v3 D06"
+ },
+ {
+  "id": "I24",
+  "group": "independent",
+  "axis": "확정값 추출",
+  "category": "구어체",
+  "intent": "decision",
+  "request": "타겟 2030으로 ㄱ",
+  "updates_contains": {
+   "target": [
+    "2030",
+    "20"
+   ]
+  }
+ },
+ {
+  "id": "I25",
+  "group": "independent",
+  "axis": "확정값 추출",
+  "category": "영문 혼용",
+  "intent": "decision",
+  "request": "outer 카테고리로 confirm",
+  "updates_contains": {
+   "category": [
+    "아우터",
+    "outer"
+   ]
+  }
+ },
+ {
+  "id": "I26",
+  "group": "independent",
+  "axis": "확정값 추출",
+  "category": "복수 값",
+  "intent": "decision",
+  "request": "주제는 연말 홈파티룩, 기간은 12월 20일부터 2주, 대상은 30대 여성으로 정리해줘",
+  "updates_contains": {
+   "theme": [
+    "홈파티"
+   ],
+   "schedule": [
+    "12월"
+   ],
+   "target": [
+    "30"
+   ]
+  }
+ },
+ {
+  "id": "I27",
+  "group": "independent",
+  "axis": "확정값 추출",
+  "category": "대체 표현",
+  "intent": "decision",
+  "request": "타깃은 그냥 전 연령으로 하자",
+  "updates_contains": {
+   "target": [
+    "연령"
+   ]
+  },
+  "origin": "v3 D08"
+ },
+ {
+  "id": "I28",
+  "group": "independent",
+  "axis": "확정값 추출",
+  "category": "동사 약함",
+  "intent": "decision",
+  "request": "일정은 1월 2일부터 2주야",
+  "updates_contains": {
+   "schedule": [
+    "1월"
+   ]
+  },
+  "origin": "v3 D07"
+ },
+ {
+  "id": "I29",
+  "group": "independent",
+  "axis": "워크플로 시작",
+  "category": "실제 시연",
+  "intent": "workflow",
+  "request": "3주 뒤부터 한 달간 20~30대 고객을 대상으로 겨울 여성 의류 온라인 기획전을 진행하려고 해. 주력 상품을 추천해줘.",
+  "workflow": "trend_planning",
+  "origin": "v3 W01",
+  "note": "Slack에서는 규칙 선처리 가능성"
+ },
+ {
+  "id": "I30",
+  "group": "independent",
+  "axis": "워크플로 시작",
+  "category": "짧은 요청",
+  "intent": "workflow",
+  "request": "다음 달 봄 기획전 준비해줘",
+  "workflow": "trend_planning",
+  "origin": "v3 W02"
+ },
+ {
+  "id": "I31",
+  "group": "independent",
+  "axis": "워크플로 시작",
+  "category": "짧은 요청",
+  "intent": "workflow",
+  "request": "기획전 처음부터 다시 하자",
+  "workflow": "trend_planning",
+  "origin": "v3 W06"
+ },
+ {
+  "id": "I32",
+  "group": "independent",
+  "axis": "워크플로 시작",
+  "category": "구어체",
+  "intent": "workflow",
+  "request": "겨울기획전 ㄱ 처음부터",
+  "workflow": "trend_planning"
+ },
+ {
+  "id": "I33",
+  "group": "independent",
+  "axis": "워크플로 시작",
+  "category": "짧은 요청",
+  "intent": "workflow",
+  "request": "기획전 준비 프로세스 돌려줘",
+  "workflow": "trend_planning",
+  "origin": "v3 W10"
+ },
+ {
+  "id": "I34",
+  "group": "independent",
+  "axis": "워크플로 시작",
+  "category": "조건 포함",
+  "intent": "workflow",
+  "request": "20대 대상 겨울 온라인 기획전 진행할 거야, 상품 선정부터 해줘",
+  "workflow": "trend_planning",
+  "origin": "v3 W05"
+ },
+ {
+  "id": "C01",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·조건 변경",
+  "intent": "analysis",
+  "request": "매장 쪽은?",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   [
+    "매장",
+    "오프라인",
+    "store"
+   ],
+   "니트",
+   "2019",
+   "여성"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X01(동의어 보정)"
+ },
+ {
+  "id": "C02",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·조건 변경",
+  "intent": "analysis",
+  "request": "2020년 기준으로 다시 봐줘",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "2020",
+   "니트",
+   "여성",
+   "온라인"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X02"
+ },
+ {
+  "id": "C03",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·조건 변경",
+  "intent": "analysis",
+  "request": "남성도 같은 걸로",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "남성",
+   "니트",
+   "2019",
+   "온라인"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X03"
+ },
+ {
+  "id": "C04",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·조건 변경",
+  "intent": "analysis",
+  "request": "Top 5만",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "5",
+   "니트",
+   "여성",
+   "2019",
+   "온라인"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X04"
+ },
+ {
+  "id": "C05",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·형태 변경",
+  "intent": "analysis",
+  "request": "선그래프로 바꿔",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "선",
+   "니트",
+   "여성",
+   "2019"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X05"
+ },
+ {
+  "id": "C06",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·조건 변경",
+  "intent": "analysis",
+  "request": "코트로 바꿔서",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "코트",
+   "여성",
+   "2019",
+   "온라인"
+  ],
+  "must_exclude": [
+   "니트"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X06"
+ },
+ {
+  "id": "C07",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·조건 변경",
+  "intent": "analysis",
+  "request": "월별로는?",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "월",
+   "니트",
+   "여성"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X07"
+ },
+ {
+  "id": "C08",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·조건 변경",
+  "intent": "analysis",
+  "request": "그럼 2018년이랑 비교해줘",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "2018",
+   "2019",
+   "니트"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X08"
+ },
+ {
+  "id": "C09",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·조건 변경",
+  "intent": "analysis",
+  "request": "아 그리고 남성은?",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "남성",
+   "니트",
+   "2019"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X19"
+ },
+ {
+  "id": "C10",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·형태 변경",
+  "intent": "analysis",
+  "request": "표로만 보여줘",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "니트",
+   "여성",
+   "2019"
+  ],
+  "must_exclude": [
+   "막대"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X20"
+ },
+ {
+  "id": "C11",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·복수 변경",
+  "intent": "analysis",
+  "request": "이번엔 2020년 매장 기준으로",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "2020",
+   [
+    "매장",
+    "오프라인",
+    "store"
+   ],
+   "니트",
+   "여성"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ]
+ },
+ {
+  "id": "C12",
+  "group": "context",
+  "axis": "후속 질문 조건 유지",
+  "category": "후속·복수 변경",
+  "intent": "analysis",
+  "request": "상위 3개만 남성 기준으로",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "3",
+   "남성",
+   "니트",
+   "2019"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ]
+ },
+ {
+  "id": "C13",
+  "group": "context",
+  "axis": "새 질문 조건 상속 금지",
+  "category": "새 질문·상속 금지",
+  "intent": "analysis",
+  "request": "H&M 전체 고객 연령 분포 보여줘",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_exclude": [
+   "니트",
+   "여성",
+   "온라인"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X09"
+ },
+ {
+  "id": "C14",
+  "group": "context",
+  "axis": "새 질문 조건 상속 금지",
+  "category": "새 질문·상속 금지",
+  "intent": "analysis",
+  "request": "연도별 전체 구매 건수 보여줘",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_exclude": [
+   "니트",
+   "여성",
+   "온라인"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X10"
+ },
+ {
+  "id": "C15",
+  "group": "context",
+  "axis": "새 질문 조건 상속 금지",
+  "category": "새 질문·상속 금지",
+  "intent": "analysis",
+  "request": "무신사 아우터 평점 분포",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "must_include": [
+   "무신사",
+   "아우터"
+  ],
+  "must_exclude": [
+   "니트",
+   "여성",
+   "온라인"
+  ],
+  "expected_route": [
+   "market_analysis",
+   "general_analysis"
+  ],
+  "origin": "v3 X11"
+ },
+ {
+  "id": "C16",
+  "group": "context",
+  "axis": "확정값·지칭 참조",
+  "category": "확정값 참조",
+  "intent": "analysis",
+  "request": "확정한 카테고리 구매 추이 보여줘",
+  "history": [],
+  "last_analysis": null,
+  "campaign": {
+   "values": {
+    "category": "니트",
+    "target": "20~39세",
+    "theme": "겨울",
+    "schedule": "2026년 12월"
+   }
+  },
+  "must_include": [
+   "니트"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ],
+  "origin": "v3 X12"
+ },
+ {
+  "id": "C17",
+  "group": "context",
+  "axis": "확정값·지칭 참조",
+  "category": "확정값 참조",
+  "intent": "analysis",
+  "request": "그 카테고리 남성용도 봐줘",
+  "history": [],
+  "last_analysis": null,
+  "campaign": {
+   "values": {
+    "category": "니트",
+    "target": "20~39세",
+    "theme": "겨울",
+    "schedule": "2026년 12월"
+   }
+  },
+  "must_include": [
+   "니트",
+   "남성"
+  ],
+  "expected_route": [
+   "general_analysis"
+  ]
+ },
+ {
+  "id": "C18",
+  "group": "context",
+  "axis": "확정값·지칭 참조",
+  "category": "지칭·분석",
+  "intent": "analysis",
+  "request": "1위랑 3위 비교해줘",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 상품 유형별 구매 순위",
+   "sources": [
+    "H&M"
+   ],
+   "route": "general_analysis",
+   "preview": "순위 | 상품 유형\n1 | 코트\n2 | 가디건\n3 | 니트"
+  },
+  "campaign": null,
+  "must_include": [
+   "코트",
+   "니트"
+  ],
+  "expected_route": [
+   "general_analysis",
+   "product_analysis"
+  ]
+ },
+ {
+  "id": "C19",
+  "group": "context",
+  "axis": "확정값·지칭 참조",
+  "category": "지칭·결정",
+  "intent": "decision",
+  "request": "두 번째로 확정할게",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 상품 유형별 구매 순위",
+   "sources": [
+    "H&M"
+   ],
+   "route": "general_analysis",
+   "preview": "순위 | 상품 유형\n1 | 코트\n2 | 가디건\n3 | 니트"
+  },
+  "campaign": null,
+  "updates_any_contains": [
+   "가디건"
+  ],
+  "origin": "v3 X13"
+ },
+ {
+  "id": "C20",
+  "group": "context",
+  "axis": "확정값·지칭 참조",
+  "category": "지칭·결정",
+  "intent": "decision",
+  "request": "3위로 바꿀게",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 상품 유형별 구매 순위",
+   "sources": [
+    "H&M"
+   ],
+   "route": "general_analysis",
+   "preview": "순위 | 상품 유형\n1 | 코트\n2 | 가디건\n3 | 니트"
+  },
+  "campaign": {
+   "values": {
+    "category": "코트",
+    "target": "20~39세",
+    "theme": "겨울",
+    "schedule": "2026년 12월"
+   }
+  },
+  "updates_any_contains": [
+   "니트"
+  ]
+ },
+ {
+  "id": "C21",
+  "group": "context",
+  "axis": "확정값·지칭 참조",
+  "category": "확정값 변경",
+  "intent": "decision",
+  "request": "대상은 30대로 바꿀게",
+  "history": [],
+  "last_analysis": null,
+  "campaign": {
+   "values": {
+    "category": "니트",
+    "target": "20~39세",
+    "theme": "겨울",
+    "schedule": "2026년 12월"
+   }
+  },
+  "updates_contains": {
+   "target": [
+    "30"
+   ]
+  },
+  "origin": "v3 X14"
+ },
+ {
+  "id": "C22",
+  "group": "context",
+  "axis": "맥락 기반 답변",
+  "category": "맥락 잡담",
+  "intent": "chitchat",
+  "request": "그중 가벼운 걸로",
+  "history": [
+   [
+    "user",
+    "저녁 메뉴 추천해 줘"
+   ],
+   [
+    "assistant",
+    "샐러드와 돈가스를 추천해요."
+   ]
+  ],
+  "last_analysis": null,
+  "campaign": null,
+  "reply_contains": [
+   [
+    "샐러드"
+   ]
+  ],
+  "origin": "v3 X15"
+ },
+ {
+  "id": "C23",
+  "group": "context",
+  "axis": "맥락 기반 답변",
+  "category": "직전 결과 설명",
+  "intent": "chitchat",
+  "request": "방금 결과 2위가 뭐였어?",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 상품 유형별 구매 순위",
+   "sources": [
+    "H&M"
+   ],
+   "route": "general_analysis",
+   "preview": "순위 | 상품 유형\n1 | 코트\n2 | 가디건\n3 | 니트"
+  },
+  "campaign": null,
+  "reply_contains": [
+   [
+    "가디건"
+   ]
+  ]
+ },
+ {
+  "id": "C24",
+  "group": "context",
+  "axis": "맥락 기반 답변",
+  "category": "확정값 질문",
+  "intent": "chitchat",
+  "request": "타깃 몇 살로 정했었지?",
+  "history": [],
+  "last_analysis": null,
+  "campaign": {
+   "values": {
+    "category": "니트",
+    "target": "20~39세",
+    "theme": "겨울",
+    "schedule": "2026년 12월"
+   }
+  },
+  "reply_contains": [
+   [
+    "20"
+   ]
+  ],
+  "origin": "v3 X17"
+ },
+ {
+  "id": "C25",
+  "group": "context",
+  "axis": "주제 전환",
+  "category": "주제 전환",
+  "intent": "workflow",
+  "request": "이전 분석은 그만하고 새 봄 기획전 처음부터 준비하자",
+  "history": [],
+  "last_analysis": {
+   "question": "H&M 2019년 여성용 니트 온라인 구매 건수 Top 10을 막대그래프로 보여줘",
+   "sources": [
+    "H&M"
+   ],
+   "chart_type": "bar",
+   "route": "general_analysis",
+   "purpose": "2019년 여성용 니트 온라인 구매 건수 순위"
+  },
+  "campaign": null,
+  "workflow": "trend_planning",
+  "origin": "v3 X18"
+ }
+]

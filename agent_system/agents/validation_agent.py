@@ -6,10 +6,10 @@ from agent_system.agents.local_workflow import execute_tool, freeze_tools, workf
 WORKFLOW_TOOLS = freeze_tools({
     'check_selection': ('agent_system.validation.specialized_selection_gate', 'check_selection'),
     'validate_with_retries': ('agent_system.validation.specialized_selection_gate', 'validate_with_retries'),
-    'validate_candidates': ('agent_system.orchestrator.tools.campaign_copy', 'validate_candidates'),
+    'validate_candidates': ('agent_system.tools.content.copy_tools', 'validate_candidates'),
     'review_campaign_copy': ('agent_system.validation.semantic_campaign_validator', 'review_campaign_copy'),
-    'validated_updates': ('agent_system.orchestrator.tools.category_approval', 'validated_updates'),
-    'verify_requested_updates': ('agent_system.orchestrator.tools.category_approval', 'verify_requested_updates'),
+    'validated_updates': ('agent_system.tools.campaign.category_approval', 'validated_updates'),
+    'verify_requested_updates': ('agent_system.tools.campaign.category_approval', 'verify_requested_updates'),
     'validate_copy_evidence': ('agent_system.validation.campaign_evidence_gate', 'validate_copy_evidence'),
     'require_approved_copy_for_report': ('agent_system.validation.campaign_evidence_gate', 'require_approved_copy_for_report'),
 })

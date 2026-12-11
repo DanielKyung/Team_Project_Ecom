@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 
-from agent_system.orchestrator.tools.category_planning.candidate_gate import validated_candidates
+from agent_system.validation.candidate_gate import validated_candidates
 from agent_system.validation.common_validation import MAX_VALIDATION_RETRIES
 
 _SELECTION = re.compile(r"추천|선정|골라|뽑아|선택|정해|후보|발송\s*대상|타깃\s*추출")

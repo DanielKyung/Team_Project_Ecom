@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from agent_system.common_tools.tool_call_log import log_tool_summary, run_logged_tool
-from agent_system.tools import reporting_tools as T
+from agent_system.tools.reporting import report_tools as T
 
 AGENT_NAME = "reporting"
 
@@ -63,13 +63,13 @@ def export_uploaded_docx(docx: Path, out_dir: Path) -> Path:
 from agent_system.agents.local_workflow import execute_tool, freeze_tools, workflow_tool
 
 WORKFLOW_TOOLS = freeze_tools({
-    'build_category_summary': ('agent_system.orchestrator.tools.category_synthesis', 'build_category_summary'),
-    'product_summary': ('agent_system.orchestrator.tools.category_synthesis', 'product_summary'),
-    'build_draft': ('agent_system.orchestrator.tools.provisional_report', 'build_draft'),
-    'revise_draft': ('agent_system.orchestrator.tools.provisional_report', 'revise_draft'),
-    'generate_campaign_report': ('agent_system.tools.reporting_tools', 'generate_campaign_report'),
-    'generate_analysis_report': ('agent_system.tools.reporting_tools', 'generate_analysis_report'),
-    'export_report_pdf': ('agent_system.tools.reporting_tools', 'export_report_pdf'),
+    'build_category_summary': ('agent_system.tools.campaign.category_synthesis', 'build_category_summary'),
+    'product_summary': ('agent_system.tools.campaign.category_synthesis', 'product_summary'),
+    'build_draft': ('agent_system.tools.reporting.campaign_report_tools', 'build_draft'),
+    'revise_draft': ('agent_system.tools.reporting.campaign_report_tools', 'revise_draft'),
+    'generate_campaign_report': ('agent_system.tools.reporting.report_tools', 'generate_campaign_report'),
+    'generate_analysis_report': ('agent_system.tools.reporting.report_tools', 'generate_analysis_report'),
+    'export_report_pdf': ('agent_system.tools.reporting.report_tools', 'export_report_pdf'),
 })
 
 def run(action, /, *args, **kwargs):

@@ -67,7 +67,7 @@ def save_charts(rows, naver, out, *, period_plan=None):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    from agent_system.orchestrator.tools.category_planning.confirmation_report import korean_font_name
+    from agent_system.tools.campaign.confirmation_report import korean_font_name
     font = korean_font_name()
     if font:
         plt.rcParams['font.family'] = font
@@ -81,8 +81,8 @@ def save_charts(rows, naver, out, *, period_plan=None):
     ax.set_xticks(range(len(rows)), labels, rotation=15, ha='right')
     ax.set_ylabel('H&M historical transaction records')
     if period_plan:
-        from agent_system.orchestrator.tools.category_planning.analysis_scope_r427 import plan_scope as age_scope
-        from agent_system.orchestrator.tools.campaign_scope_r43 import plan_scope, GROUPS
+        from agent_system.tools.campaign.audience_analysis_scope import plan_scope as age_scope
+        from agent_system.tools.campaign.scope_tools import plan_scope, GROUPS
         age = age_scope(period_plan); condition = plan_scope(period_plan)
         ax.set_title(f"H&M historical core months / {condition['channel']} / ages {age['age_min']}–{age['age_max']} / {'+'.join(GROUPS[condition['product_gender']])}")
     else:
@@ -166,7 +166,7 @@ def save_monthly_category_chart(frame, destination, *, category=None, metric='pu
         raise ValueError('지원하지 않는 분석 지표입니다.')
     if metric not in plot:
         if metric == 'purchases_per_day':
-            from agent_system.orchestrator.tools.category_planning.seasonal_trends import monthly_daily_average
+            from agent_system.tools.campaign.purchase_evidence_tools import monthly_daily_average
             plot = monthly_daily_average(plot)
         else:
             raise ValueError('구매 건수 칼럼이 없습니다.')
@@ -175,7 +175,7 @@ def save_monthly_category_chart(frame, destination, *, category=None, metric='pu
         raise ValueError('시즌 식별자가 없습니다.')
     korean = next((x for x in ('AppleGothic','Malgun Gothic','NanumGothic','Noto Sans CJK KR')
                    if any(f.name==x for f in font_manager.fontManager.ttflist)), None)
-    from agent_system.common_tools.execution_tools import visualization_tools as viz
+    from agent_system.tools.general import visualization_tools as viz
     try:
         viz.configure_korean_font()
     except (AttributeError, OSError):

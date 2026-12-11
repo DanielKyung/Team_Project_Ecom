@@ -28,10 +28,9 @@ def _report_file(event: dict) -> dict | None:
     return None
 
 
-# PDF 변환 본체는 agent_system/common_tools/report_export/pdf_convert.py (11/20 이동)
+# PDF 변환 본체는 agent_system/tools/reporting/pdf_convert.py (11/20 이동)
 # 아래 이름들은 예전 코드·테스트와 맞추려고 그대로 다시 내보냅니다.
-from agent_system.common_tools.report_export.pdf_convert import (  # noqa: E402,F401
-    KOREAN_FONTS, docx_has_korean, has_korean_font, korean_font_candidates, pdf_font_names)
+from agent_system.tools.reporting.pdf_convert import KOREAN_FONTS, docx_has_korean, has_korean_font, korean_font_candidates, pdf_font_names
 
 
 def convert_docx_to_pdf(docx: Path, out_dir: Path) -> Path:
@@ -54,7 +53,7 @@ def _download_slack_docx(client, slack_file: dict, dest: Path, *, png=False) -> 
     if not str(info.get("name") or "").lower().endswith(".png" if png else ".docx"):
         raise ValueError("DOCX 파일만 지원합니다.")
     size = info.get("size")
-    from agent_system.approval_demo.delivery_r42 import MAX_PNG
+    from agent_system.tools.execution.attachment_tools import MAX_PNG
     limit = MAX_PNG if png else MAX_DOCX_BYTES
     if not isinstance(size, int) or not 0 < size <= limit:
         raise ValueError("PNG는 최대 3MB, DOCX는 최대 20MB까지 지원합니다.")
@@ -87,7 +86,7 @@ def _download_slack_docx(client, slack_file: dict, dest: Path, *, png=False) -> 
                 raise ValueError("파일 크기가 20MB를 초과했습니다.")
             output.write(block)
     if png:
-        from agent_system.approval_demo.delivery_r42 import validate_png
+        from agent_system.tools.execution.attachment_tools import validate_png
         validate_png(dest.read_bytes())
         return
     if not zipfile.is_zipfile(dest):
@@ -164,7 +163,7 @@ def process_uploaded_png(client, event, file_info, *, defer=False):
         if pending:
             post_buttons(client,event,pending)
         else:
-            from agent_system.approval_demo.recipient_flow import _read_state
+            from agent_system.tools.execution.recipient_tools import _read_state
             state = _read_state(root,event)
             status = (state.get('pending') or {}).get('status')
             client.chat_postMessage(**kwargs,text='수신자 확인 버튼을 눌러 주세요.' if status=='AWAITING_CONFIRMATION' else '수신자를 지정해 주세요.' if state.get('pdf') else 'Word 수정본을 첨부해 주세요.')

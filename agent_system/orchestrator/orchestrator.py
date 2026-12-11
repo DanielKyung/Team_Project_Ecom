@@ -28,7 +28,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from agent_system.orchestrator import settings
 from agent_system.orchestrator.registry import AgentRequest, normalize_agent_result
-from agent_system.common_tools.report_export import analysis_log as report_log
+from agent_system.tools.reporting import analysis_log as report_log
 from agent_system.orchestrator.tools import approval, context, intent, report, routing, workflow
 from agent_system.orchestrator.tools.conversation_state import normalize_updates, update_conversation_state
 
@@ -126,7 +126,7 @@ def orchestrator_node(state) -> dict:
 def _orchestrator_turn(state) -> dict:
 
     # CART_SIGNAL_PROGRESS_V1
-    from agent_system.orchestrator.tools.progress_status import emit_progress
+    from agent_system.orchestrator.tools.progress import emit_progress
     emit_progress("🧭 총괄 에이전트 | 요청 및 대화 맥락 확인 중...")
     print("[Orchestrator]")
 
@@ -158,7 +158,7 @@ def _orchestrator_turn(state) -> dict:
     # LLM 및 13단계 번호 선택보다 먼저 처리한다.
     if re.fullmatch(r"\s*(?:소구점|판매\s*포인트|마케팅\s*소구점)(?:\s*(?:분석|후보|추천))?\s*(?:다시\s*(?:보여\s*줘|보여주세요|알려\s*줘|출력\s*해줘)|재표시|다시\s*분석\s*해줘)\s*[.!]?\s*", str(question), re.I):
         _rule("소구점 근거 다시 보기 요청 (상태 변경 없음)")
-        from agent_system.orchestrator.tools.campaign_selection import replay_selling_point_report
+        from agent_system.tools.content.selling_point_tools import replay_selling_point_report
         from agent_system.agents.content_generation_agent import build_selling_point_evidence
         summary = run.get('campaign_summary') or {}
         replay_ok = False
@@ -183,8 +183,8 @@ def _orchestrator_turn(state) -> dict:
                 'messages': trim + [AIMessage(content=notice, name='orchestrator')]}
 
     # R42.6: 고객 연령 변경 및 기존 전체 모집단 결과의 명시적 재선정.
-    from agent_system.orchestrator.tools import audience_scope_r426 as audience426
-    from agent_system.orchestrator.tools import campaign_target_r39 as target426
+    from agent_system.tools.targeting import audience_tools as audience426
+    from agent_system.tools.targeting import prediction_tools as target426
     age_change = audience426.age_change_request(question)
     reselect = audience426.reselection_request(question)
     confirm426 = audience426.confirmation_request(question)
@@ -199,7 +199,7 @@ def _orchestrator_turn(state) -> dict:
         try:
             if pending:
                 raise ValueError('다른 승인 요청을 먼저 처리하거나 취소해 주세요.')
-            from agent_system.orchestrator.tools.category_planning.analysis_scope_r427 import plan_scope
+            from agent_system.tools.campaign.audience_analysis_scope import plan_scope
             if age_change:
                 requested_age = audience426.parse_age(question)
                 if requested_age != audience426.effective_scope(run):
@@ -222,7 +222,7 @@ def _orchestrator_turn(state) -> dict:
                             'workflow_run':revised_run,'messages':trim+[AIMessage(content=notice426,name='orchestrator')]}
                 if proposal426.get('scope') != audience426.require_scope(run):
                     raise ValueError('이전 연령 변경 요청은 새 분석이 필요합니다. 현재 재선정 요청을 다시 생성해 주세요.')
-                from agent_system.orchestrator.tools import campaign_target_r40 as target40
+                from agent_system.tools.targeting import segmentation_tools as target40
                 try:
                     revised_run,revised_campaign = audience426.prepare_reselection(run,campaign,proposal426['scope'],step17,target40.score_campaign,target426.ROOT)
                 except Exception:
@@ -253,7 +253,7 @@ def _orchestrator_turn(state) -> dict:
 
     _rule("")  # 위 분기에서 처리하지 않고 넘어온 경우 이전 분기 이유를 지웁니다.
     # R41: 승인된 R40 타깃의 고객군별 문구 전용 경로.
-    from agent_system.orchestrator.tools import campaign_copy_r41 as copy41
+    from agent_system.tools.content import segment_copy_tools as copy41
     if copy41.is_request(question) and ((run.get('campaign_target_r39') or {}).get('policy') == 'r40_v1' or str(question).startswith(copy41.PREFIX) or '고객군별' in str(question) or '세그먼트별' in str(question)):
         _rule("고객군별 마케팅 문구 요청 (승인된 고객 타깃 기준)")
         extra41 = {}
@@ -267,9 +267,7 @@ def _orchestrator_turn(state) -> dict:
         return {**common, **extra41, 'turn_type':'chitchat', 'reply':notice41, 'standalone_question':'', 'route':'', 'messages':trim+[AIMessage(content=notice41,name='orchestrator')]}
 
     # CART_SIGNAL_COPY_REPLAY_R33: LLM/16단계 선택보다 먼저 현재 저장된 문구를 읽기 전용 재표시.
-    from agent_system.orchestrator.tools.copy_replay_r33 import (
-        is_copy_replay_request, copy_replay_notice,
-    )
+    from agent_system.tools.content.copy_tools import is_copy_replay_request, copy_replay_notice
     if is_copy_replay_request(question):
         _rule("대표 문구 다시 보기 요청 (저장된 문구 재표시)")
         notice, _shown = copy_replay_notice(run, campaign, pending)
@@ -279,15 +277,13 @@ def _orchestrator_turn(state) -> dict:
 
     _rule("")  # 위 분기에서 처리하지 않고 넘어온 경우 이전 분기 이유를 지웁니다.
     # R38: 시안 승인만으로 타깃 모델을 호출하지 않는다.
-    from agent_system.orchestrator.tools.target_start_r38 import (
-        waiting_for_target_start, target_start_intent, start_targeting, WAIT_NOTICE,
-    )
-    from agent_system.orchestrator.tools import campaign_target_r39 as target39
-    from agent_system.orchestrator.tools import campaign_page as page39
+    from agent_system.orchestrator.tools.target_start import waiting_for_target_start, target_start_intent, start_targeting, WAIT_NOTICE
+    from agent_system.tools.targeting import prediction_tools as target39
+    from agent_system.tools.content import page_preview_tools as page39
     if target39.approved(run) and page39.is_page_preview_replay_request(question):
         _rule("승인된 페이지 틀 다시 보기 요청")
-        from agent_system.common_tools.report_export.builders import _approved_page_preview_blocks
-        from agent_system.common_tools.report_export.document import Image
+        from agent_system.tools.reporting.builders import _approved_page_preview_blocks
+        from agent_system.tools.reporting.document import Image
         import json
         try:
             page_value = json.loads((campaign.get('values') or {}).get('page') or '{}')
@@ -305,7 +301,7 @@ def _orchestrator_turn(state) -> dict:
     # R42.1: 명시적 신규 선정은 미승인 R39 제안을 재사용하지 않는다.
     if getattr(settings, 'ENABLE_WORKFLOWS', True) and target39.active(run):
         _rule("이전 버전 고객 선정 검토 상태 이어서 처리")
-        from agent_system.orchestrator.tools.target_start_r38 import migrate_legacy_review
+        from agent_system.orchestrator.tools.target_start import migrate_legacy_review
         from agent_system.workflows.registry import get_workflow
         migrated, migration_notice = migrate_legacy_review(
             run, campaign, pending, question, get_workflow('trend_planning').steps())
@@ -357,7 +353,7 @@ def _orchestrator_turn(state) -> dict:
                         and target39.target_request(question)):
                     if pending:
                         raise ValueError('다른 승인 요청을 먼저 처리해 주세요.')
-                    from agent_system.orchestrator.tools.campaign_target_r40 import propose
+                    from agent_system.tools.targeting.segmentation_tools import propose
                     saved39 = propose(saved39, campaign, run, target39.ROOT)
                     notice = target39.proposal_notice(saved39)
                     return {**common, 'turn_type':'chitchat', 'reply':notice, 'standalone_question':'', 'route':'',
@@ -407,7 +403,7 @@ def _orchestrator_turn(state) -> dict:
     if run.get('workflow') == 'trend_planning' and preview and preview.get('status') in ('review', 'rejected'):
         _rule("페이지 틀 검토 응답 (수정·재생성·되돌리기·승인)")
         from copy import deepcopy
-        from agent_system.orchestrator.tools import campaign_page as page_tool
+        from agent_system.tools.content import page_preview_tools as page_tool
         command = str(question or '').strip()
         button_command = command.split(':', 1)[1] if command.startswith('__cart_page_preview__:') else ''
         replay = page_tool.is_page_preview_replay_request(command)
@@ -440,7 +436,7 @@ def _orchestrator_turn(state) -> dict:
                     notice = '페이지 시안을 확인하지 못했습니다. 페이지 틀 다시 보여줘를 입력해 주세요.'
                     return {**common, 'turn_type':'chitchat', 'reply':notice, 'standalone_question':'',
                             'route':'', 'messages':trim+[AIMessage(content=notice,name='orchestrator')]}
-                from agent_system.orchestrator.tools.target_start_r38 import approve_preview, WAIT_NOTICE
+                from agent_system.orchestrator.tools.target_start import approve_preview, WAIT_NOTICE
                 new_run = approve_preview(run, migrated, step17)
                 notice = WAIT_NOTICE
                 return {**common, 'turn_type':'chitchat', 'reply':notice, 'standalone_question':'',
@@ -495,7 +491,7 @@ def _orchestrator_turn(state) -> dict:
         from agent_system.workflows.registry import get_workflow
         from agent_system.agents.content_generation_agent import generate_candidates
         from agent_system.agents.validation_agent import validate_candidates
-        from agent_system.orchestrator.tools.campaign_copy import render_options
+        from agent_system.tools.content.copy_tools import render_options
         from agent_system.workflows import base
         if run.get('workflow') != 'trend_planning' or not (campaign.get('values') or {}).get('selling_points'):
             notice = '소구점이 확정된 기획전 Run에서만 카피 단계로 돌아갈 수 있습니다.'
@@ -530,9 +526,7 @@ def _orchestrator_turn(state) -> dict:
     _rule("")  # 위 분기에서 처리하지 않고 넘어온 경우 이전 분기 이유를 지웁니다.
     # CART_SIGNAL_CATEGORY_ROUTE_R23: 정확한 상품군 상세 분석 요청은 LLM/일반 SQL보다 우선한다.
     # 조회·시각화·CSV는 기존 trend_planning 5~9단계만 사용한다.
-    from agent_system.orchestrator.tools.category_review_route import (
-        category_review_request, workflow_category_ready, category_route_notice,
-    )
+    from agent_system.orchestrator.tools.route_guards import category_review_request, workflow_category_ready, category_route_notice
     _review_category = category_review_request(question)
     if _review_category is not None:
         _rule("상품군 상세 분석 요청")
@@ -564,10 +558,7 @@ def _orchestrator_turn(state) -> dict:
 
     # 확정 상품군의 유형 비교를 자유 SQL 라우터로 보내지 않는다.
     # 과거 일반 승인으로 campaign만 갱신된 Run은 승인 이력을 검증해 안전하게 복구한다.
-    from agent_system.orchestrator.tools.subtype_route_guard import (
-        is_subtype_analysis_request, matches_current_approval,
-        confirm_category_run, subtype_status_reply,
-    )
+    from agent_system.orchestrator.tools.route_guards import is_subtype_analysis_request, matches_current_approval, confirm_category_run, subtype_status_reply
     if (run.get("workflow") == "trend_planning"
             and run.get("status") == "waiting_input"
             and is_subtype_analysis_request(question)):
@@ -589,7 +580,7 @@ def _orchestrator_turn(state) -> dict:
     if getattr(settings, "ENABLE_WORKFLOWS", True) and not (target39.active(run) and report.detect(question)):
         _rule("기획전 진행 중 입력을 현재 단계 명령으로 처리")
         # CART_SIGNAL_NATURAL_CATEGORY_APPROVAL_V1
-        from agent_system.orchestrator.tools.category_approval import selected_category
+        from agent_system.tools.campaign.category_approval import selected_category
 
         # 10단계 확정 요청이 재분석 처리로 넘어가지 않도록 분리
         if (
@@ -626,9 +617,9 @@ def _orchestrator_turn(state) -> dict:
             and run.get("waiting_key") == "products"):
         _rule("상품 구성 확정 요청 (검증된 후보만 승인 요청)")
         from agent_system.orchestrator.tools.workflow import current_step
-        from agent_system.orchestrator.tools.category_approval import selected_ids, selected_category
+        from agent_system.tools.campaign.category_approval import selected_ids, selected_category
         from agent_system.agents.validation_agent import validated_updates
-        from agent_system.orchestrator.tools.category_planning.review_selection import CATEGORIES
+        from agent_system.tools.campaign.selection_request_tools import CATEGORIES
         _, _, current = current_step(run)
         chosen = selected_category(question)
         ids = selected_ids(question)
@@ -661,7 +652,7 @@ def _orchestrator_turn(state) -> dict:
     if (run.get("workflow") == "trend_planning" and run.get("status") == "waiting_input"
             and run.get("waiting_key") == "selling_points"):
         _rule("소구점 선택 입력 (검증 후 승인 요청)")
-        from agent_system.orchestrator.tools.campaign_selection import guide, updates as selection_updates
+        from agent_system.tools.content.selling_point_tools import guide, updates as selection_updates
         summary = run.get("campaign_summary")
         try:
             if pending: raise ValueError("기존 승인 요청을 먼저 취소해 주세요.")
@@ -672,7 +663,7 @@ def _orchestrator_turn(state) -> dict:
             return {**common, "turn_type": "chitchat", "reply": notice, "standalone_question": "", "route": "",
                     "messages": trim + [AIMessage(content=notice, name="orchestrator")]}
         request = approval.build_approval_request(selected, title="13단계 기획전 구성 승인", source="user")
-        from agent_system.orchestrator.tools.campaign_copy import approval_brief
+        from agent_system.tools.content.copy_tools import approval_brief
         request["question"] = approval_brief(summary, selected["selling_points"], campaign, run.get("category_market"))
         request["step13_input"] = question
         return {**common, "turn_type": "approval_request", "reply": request["question"], "standalone_question": "", "route": "",
@@ -682,17 +673,17 @@ def _orchestrator_turn(state) -> dict:
     if (run.get("workflow") == "trend_planning" and run.get("status") == "waiting_input"
             and run.get("waiting_key") == "page"):
         _rule("대표 문구 선택 (검증된 문구만 승인 요청)")
-        from agent_system.orchestrator.tools.campaign_copy import parse_copy_choice, selected_copy_value
+        from agent_system.tools.content.copy_tools import parse_copy_choice, selected_copy_value
         package = run.get("copy_package") or {}
         # 과거 버전의 수정 이력과 현재 검증 규칙이 충돌하면, 사용자의 명시적 요청으로
         # 카피만 초기 상태로 복원한다. 분석·소구점 승인 및 워크플로 Run은 유지한다.
-        from agent_system.orchestrator.tools.copy_revision import is_copy_reset_request
+        from agent_system.tools.content.copy_revision_tools import is_copy_reset_request
         if is_copy_reset_request(question):
             try:
                 from copy import deepcopy
                 from agent_system.agents.content_generation_agent import generate_candidates
                 from agent_system.agents.validation_agent import validate_candidates
-                from agent_system.orchestrator.tools.campaign_copy import render_options
+                from agent_system.tools.content.copy_tools import render_options
                 summary = run.get('campaign_summary') or {}
                 _agent_ran("content_generation", "validation")
                 clean = validate_candidates(generate_candidates(summary, campaign), summary, campaign)
@@ -715,7 +706,7 @@ def _orchestrator_turn(state) -> dict:
             from copy import deepcopy
             from agent_system.agents.content_generation_agent import generate_candidates
             from agent_system.agents.validation_agent import validate_candidates
-            from agent_system.orchestrator.tools.campaign_copy import render_options
+            from agent_system.tools.content.copy_tools import render_options
             from agent_system.agents.content_generation_agent import regenerate_copy, replay_copy_step
             command = question.split(':', 1)[1]
             if command == 'edit':
@@ -756,17 +747,17 @@ def _orchestrator_turn(state) -> dict:
                         'standalone_question': '', 'route': '',
                         'messages': trim + [AIMessage(content=notice, name='orchestrator')]}
         # 수정 요청을 우선 분류한다. '3안 다듬어줘'를 기존 3안 승인으로 처리하지 않는다.
-        from agent_system.orchestrator.tools.copy_revision import parse_revision_request
+        from agent_system.tools.content.copy_revision_tools import parse_revision_request
         feedback = parse_revision_request(question)
         choice = None if feedback else parse_copy_choice(question, package)
         # 이미 검증된 문구의 수정 요청은 새로운 3안을 만들고 같은 Run에 저장한다.
         # 승인 요청이 없는 상태에서만 재생성하며, 확정된 상품과 소구점은 변경하지 않는다.
-        from agent_system.orchestrator.tools.copy_revision import parse_revision_request
+        from agent_system.tools.content.copy_revision_tools import parse_revision_request
         from agent_system.agents.content_generation_agent import regenerate_copy
         if feedback:
             try:
                 from agent_system.agents.validation_agent import validate_candidates
-                from agent_system.orchestrator.tools.campaign_copy import render_options
+                from agent_system.tools.content.copy_tools import render_options
                 from copy import deepcopy
                 summary = run.get('campaign_summary') or {}
                 revision = int(package.get('revision') or 0)
@@ -807,7 +798,7 @@ def _orchestrator_turn(state) -> dict:
                 raise ValueError('선택한 카피의 근거 검증이 완료되지 않았습니다.')
             approved = selected_copy_value(choice, package)
             from agent_system.agents.content_generation_agent import create_initial_preview
-            from agent_system.orchestrator.tools.campaign_page import preview_message
+            from agent_system.tools.content.page_preview_tools import preview_message
             new_run = deepcopy(run)
             _agent_ran("content_generation")
             generated = create_initial_preview(run['run_id'], choice, package, campaign)
@@ -903,7 +894,7 @@ def _orchestrator_turn(state) -> dict:
         reason = f"대화 판단 실패: {type(exc).__name__}"
 
     if intent_name == "decision" and run.get("period_plan") and "schedule" in updates and run.get("status") not in ("done", "cancelled"):
-        from agent_system.orchestrator.tools.category_planning.period_context import schedule_matches
+        from agent_system.tools.campaign.period_context import schedule_matches
         if not schedule_matches(run, updates["schedule"]):
             notice = "현재 Run의 운영 일정은 분석 근거와 함께 고정되어 있습니다. 변경하려면 워크플로를 취소하고 새 분석을 시작해 주세요."
             return {**common, "turn_type": "chitchat", "reply": notice, "standalone_question": "", "route": "",
@@ -993,7 +984,7 @@ def make_agent_node(spec):
     def agent_node(state) -> dict:
 
         # 등록만 된 미구현 Agent는 라우팅되지 않으므로 상태도 표시되지 않습니다.
-        from agent_system.orchestrator.tools.progress_status import emit_progress, agent_progress
+        from agent_system.orchestrator.tools.progress import emit_progress, agent_progress
         emit_progress(agent_progress(spec.name))
         print(f"[{spec.label} Agent] {spec.name} 실행")
 

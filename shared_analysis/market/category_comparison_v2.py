@@ -13,7 +13,7 @@ def save_recent_chart(naver, metrics, output):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    from agent_system.orchestrator.tools.category_planning.confirmation_report import korean_font_name
+    from agent_system.tools.campaign.confirmation_report import korean_font_name
     font = korean_font_name()
     if font:
         plt.rcParams['font.family'] = font

@@ -113,7 +113,7 @@ AGENTS: list[AgentSpec] = [
             "월별 온라인 판매 추이를 선그래프로",
             "Amazon 여성 스웨터 리뷰 별점 분포",
         ),
-        runner="agent_system.specialized_agents.general_analysis_agent:run",
+        runner="agent_system.agents.general_analysis_agent:run",
         is_default=True,
         tools=(
             'validate_select_sql',
@@ -263,7 +263,7 @@ def invoke_workflow_tool(agent_name: str, action: str, /, *args, **kwargs):
     if spec is None or not spec.enabled or not spec.workflow_only or action not in spec.tools:
         raise ValueError("실행할 수 없는 워크플로 Agent 또는 Tool입니다.")
     runner = spec.load_runner()
-    from agent_system.orchestrator.tools.progress_status import emit_progress, agent_progress
+    from agent_system.orchestrator.tools.progress import emit_progress, agent_progress
     emit_progress(agent_progress(agent_name))
     return runner(action, *args, **kwargs)
 
