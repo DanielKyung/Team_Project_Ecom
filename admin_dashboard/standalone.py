@@ -171,6 +171,16 @@ def build_server(settings: Settings, host="127.0.0.1", port=8000, username="", p
             get = lambda key, default="": query.get(key, [default])[0]
             if path == "/api/date-context":
                 return self.send_data(json.dumps(date_context(), ensure_ascii=False))
+            if path == "/api/llm-usage":
+                days = int(get("days", "7"))
+                if days not in (1, 7, 30):
+                    raise ValueError("기간 오류")
+                try:
+                    from database.operations.llm_usage_repository import summary as llm_usage_summary
+                    data = llm_usage_summary(days)
+                except Exception:
+                    return self.error(503, "LLM 사용량 DB 연결 또는 초기화 상태를 확인해 주세요.")
+                return self.send_data(json.dumps(data, ensure_ascii=False, default=str))
             if path == "/api/model-settings":
                 try:
                     return self.send_data(json.dumps(model_store.public_status(), ensure_ascii=False))

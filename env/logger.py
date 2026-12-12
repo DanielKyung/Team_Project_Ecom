@@ -539,6 +539,11 @@ def create_run_id(
 # run_id 설정
 # =========================================================
 
+def get_run_id() -> str:
+    """현재 요청 로그 식별자를 반환합니다."""
+    return _run_id_context.get()
+
+
 def set_run_id(
     run_id: str,
 ):

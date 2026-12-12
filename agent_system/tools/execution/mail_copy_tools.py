@@ -92,7 +92,18 @@ def _addressed(draft, role):
 
 def _llm(payload):
     from openai import OpenAI
-    result = OpenAI(timeout=20,max_retries=0).chat.completions.create(model=os.getenv('CART_MAIL_MODEL','gpt-4o-mini'), messages=[{'role':'system','content':SYSTEM_PROMPT},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}],response_format={'type':'json_object'})
+    from time import perf_counter
+    from common.llm_usage.collector import record, request_id
+    model = os.getenv('CART_MAIL_MODEL', 'gpt-4o-mini')
+    options = {"reasoning_effort": "none"} if model == "gpt-6-luna" else {}
+    started = perf_counter()
+    req = request_id()
+    try:
+        result = OpenAI(timeout=20,max_retries=0).chat.completions.create(model=model, messages=[{'role':'system','content':SYSTEM_PROMPT},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}],response_format={'type':'json_object'}, **options)
+    except Exception:
+        record("openai", model, "mail_copy", status="error", latency_ms=(perf_counter()-started)*1000, run_id=req)
+        raise
+    record("openai", model, "mail_copy", getattr(result, "usage", None), latency_ms=(perf_counter()-started)*1000, run_id=req)
     return json.loads(result.choices[0].message.content)
 
 def generate(target, role, previous=None, feedback=None):

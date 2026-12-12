@@ -78,3 +78,18 @@ def reset_engine() -> None:
         get_engine().dispose()
     get_engine.cache_clear()
     _session_factory.cache_clear()
+
+@lru_cache(maxsize=1)
+def get_monitoring_engine() -> Engine:
+    """신규 운영 모니터링 DB. 기존 OPS_DATABASE_URL 경로와 독립적입니다."""
+    required = {key: os.getenv(key) for key in ("DB_USER", "DB_PASSWORD", "DB_NAME")}
+    if not all(required.values()):
+        raise RuntimeError("모니터링 DB 환경변수 누락")
+    host = os.getenv("MONITORING_DB_HOST", "127.0.0.1")
+    port = int(os.getenv("MONITORING_DB_PORT", "5434"))
+    url = URL.create("postgresql+psycopg", username=required["DB_USER"],
+                     password=required["DB_PASSWORD"], database=required["DB_NAME"],
+                     host=host, port=port)
+    return create_engine(url, pool_pre_ping=True, pool_size=2, max_overflow=2,
+                         pool_timeout=2, connect_args={"connect_timeout": 2,
+                         "options": "-c statement_timeout=2000 -c lock_timeout=1000"})

@@ -1,0 +1,36 @@
+name: cartsignal-infrastructure
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: cartsignal_infra_postgres
+
+    restart: unless-stopped
+
+    # PostgreSQL 초기 설정
+    environment:
+      POSTGRES_USER: ${DB_USER:?DB_USER is required}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      POSTGRES_DB: ${DB_NAME:?DB_NAME is required}
+      TZ: Asia/Seoul
+
+    # 로컬 호스트에서만 데이터베이스 접근 허용
+    ports:
+      - "127.0.0.1:${DB_PORT:-5434}:5432"
+
+    # PostgreSQL 데이터 영구 저장
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    # PostgreSQL 상태 확인
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:

@@ -15,6 +15,7 @@
    <button data-view="requests" class="nav-item"><span class="icon" data-icon="inbox"></span>요청 내역</button>
    <button data-view="errors" class="nav-item"><span class="icon" data-icon="alert"></span>오류 모니터링</button>
    <button data-view="models" class="nav-item"><span class="icon" data-icon="model"></span>모델 관리</button>
+   <button data-view="usage" class="nav-item"><span class="icon" data-icon="model"></span>LLM 사용량</button>
    <button data-view="external" class="nav-item"><span class="icon" data-icon="database"></span>외부 데이터</button>
   </nav>
   <div class="sidebar-bottom"><div class="source-indicator"><span class="dot"></span><span id="side-mode">기록 확인 중</span></div></div>
@@ -31,6 +32,11 @@
    <!-- ========================================================= -->
    <!-- 모델 관리: LLM 모델 + 구매 예측 모델 재학습 -->
    <!-- ========================================================= -->
+   <section id="usage-view" hidden>
+    <article class="panel"><div class="panel-heading"><div><h2>LLM 사용량</h2><p>실제 수집된 API 사용량 · 한국 시간 기준 · 비용은 표준 요금 추정</p></div><select id="usage-days" aria-label="사용량 기간"><option value="1">오늘</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option></select></div>
+    <p id="usage-feedback" role="status"></p><div id="usage-summary" class="usage-summary"></div></article>
+    <div id="usage-tables"></div>
+   </section>
    <section id="models-view" hidden>
     <h2 class="section-title">LLM 모델</h2>
     <article class="panel llm-settings" aria-labelledby="llm-title">

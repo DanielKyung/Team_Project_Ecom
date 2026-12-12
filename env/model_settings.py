@@ -16,14 +16,25 @@ from dotenv import dotenv_values
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 LOGGER = logging.getLogger("agent_system")
 MODEL_OPTIONS = {
-    "openai": {"model": "gpt-4o-mini", "label": "GPT", "key_env": "OPENAI_API_KEY"},
+    "openai": {
+        "model": "gpt-4o-mini",
+        "label": "GPT-4o mini",
+        "key_env": "OPENAI_API_KEY",
+    },
+    "openai_luna": {
+        "model": "gpt-6-luna",
+        "label": "GPT-6 Luna",
+        "key_env": "OPENAI_API_KEY",
+    },
     "nvidia": {
         "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "label": "NVIDIA Nemotron", "key_env": "NVIDIA_API_KEY",
+        "label": "NVIDIA Nemotron",
+        "key_env": "NVIDIA_API_KEY",
     },
     "gemini": {
         "model": "gemini-3.1-flash-lite",
-        "label": "Gemini", "key_env": "GEMINI_API_KEY",
+        "label": "Gemini",
+        "key_env": "GEMINI_API_KEY",
     },
 }
 
@@ -31,6 +42,12 @@ MODEL_OPTIONS = {
 class ModelSettingsError(ValueError):
     """인증정보를 포함하지 않는 모델 설정 오류입니다."""
 
+"""
+@dataclass(frozen=True)
+class ModelConfig:
+    provider: str = "openai_luna"
+    model: str = "gpt-6-luna"
+"""
 
 @dataclass(frozen=True)
 class ModelConfig:

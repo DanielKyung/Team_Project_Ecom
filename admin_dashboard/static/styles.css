@@ -652,3 +652,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .status-help dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 14px; margin: 6px 0 0; font-size: 13px; align-items: center; }
 .status-help dd { margin: 0; color: var(--sub); }
 @media (max-width: 600px) { .status-help dl { grid-template-columns: 1fr; gap: 4px; } .status-help dd { margin-bottom: 8px; } }
+
+/* LLM 사용량: 기존 패널 디자인 유지 */
+.usage-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px;}
+.usage-stat {border:1px solid #dce2eb;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;}
+.usage-stat strong {font-size:1.35rem;}
+.usage-table {margin-top:16px;}
+.usage-table h2 {margin-bottom:12px;}

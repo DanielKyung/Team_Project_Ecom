@@ -27,9 +27,9 @@
   // =========================================================
   const labels = { completed: '분석 완료', failed: '실패·오류', running: '처리 중', unverified: '검증 필요', unfinished: '종료 미확인', unknown: '확인 불가' };
   const deliveryLabels = { success: '전송 완료', partial_success: '일부 실패', failed: '전송 실패', unknown: '미기록' };
-  const viewLabels = { overview: ['운영 현황', '요청 처리 결과와 에이전트 실행, 데이터·모델 상태를 한눈에 확인하세요.'], requests: ['요청 내역', '질문부터 최종 답변까지, 요청별 처리 기록을 살펴보세요.'], errors: ['오류 모니터링', '실패하거나 오류가 남은 요청을 확인하세요.'], models: ['모델 관리', '대화에 쓰는 LLM과 고객 타깃 선정에 쓰는 구매 예측 모델을 관리하세요.'], external: ['외부 데이터', '네이버·유튜브·무신사 수집 상태와 최신 데이터를 확인하고, 필요하면 직접 수집하세요.'] };
+  const viewLabels = { usage: ['LLM 사용량', '모델과 실행 노드별 토큰 및 예상 비용을 확인하세요.'], overview: ['운영 현황', '요청 처리 결과와 에이전트 실행, 데이터·모델 상태를 한눈에 확인하세요.'], requests: ['요청 내역', '질문부터 최종 답변까지, 요청별 처리 기록을 살펴보세요.'], errors: ['오류 모니터링', '실패하거나 오류가 남은 요청을 확인하세요.'], models: ['모델 관리', '대화에 쓰는 LLM과 고객 타깃 선정에 쓰는 구매 예측 모델을 관리하세요.'], external: ['외부 데이터', '네이버·유튜브·무신사 수집 상태와 최신 데이터를 확인하고, 필요하면 직접 수집하세요.'] };
   // 요청 기록을 쓰지 않는 화면
-  const toolViews = ['models', 'external'];
+  const toolViews = ['models', 'external', 'usage'];
   // 실행 흐름 중 에이전트로 집계할 이름 (그 밖의 '입력 대기'·'Slack 전달' 같은 단계는 제외)
   const AGENTS = ['총괄 에이전트', '시장 분석', '상품 분석', '고객 타깃 선정', '콘텐츠 생성', '검증', '결과 정리', '캠페인 실행', '일반 분석'];
   // 질문 앞의 Slack 멘션을 지우고, 버튼·메일·파일 요청은 유형 표시로 바꿉니다.
@@ -425,6 +425,42 @@
   // =========================================================
   // 메뉴에 따른 제목·필터·표시 영역 전환
   // =========================================================
+  let usageSequence = 0;
+  async function loadUsage() {
+    const seq = ++usageSequence;
+    $('usage-feedback').textContent = '조회 중…';
+    $('usage-summary').replaceChildren(); $('usage-tables').replaceChildren();
+    const fmt = v => v == null ? '미수집' : number(v);
+    const cost = v => v == null ? '미산정' : '$' + Number(v).toFixed(6);
+    try {
+      const data = await fetchJSON('/api/llm-usage?days=' + encodeURIComponent($('usage-days').value));
+      if (seq !== usageSequence || state.view !== 'usage') return;
+      const a = data.summary;
+      $('usage-feedback').textContent = `사용량 미수집/부분 수집 ${a.usage_missing}회 · 비용 미산정 ${a.cost_missing}회 · 요청 ID가 없는 호출은 요청 수에서 제외`;
+      for (const [label, value] of [['전체 토큰', fmt(a.total_tokens)], ['입력', fmt(a.input_tokens)], ['출력', fmt(a.output_tokens)], ['추정 비용 (산정분만)', cost(a.cost)], ['LLM 호출', fmt(a.calls)], ['식별된 요청', fmt(a.requests)], ['실패 호출', fmt(a.errors)], ['평균 호출 시간(ms)', fmt(a.avg_ms)]]) {
+        const el = document.createElement('div'); el.className = 'usage-stat';
+        const name = document.createElement('small'); name.textContent = label;
+        const val = document.createElement('strong'); val.textContent = value; el.append(name,val); $('usage-summary').append(el);
+      }
+      function table(title, rows, cols) {
+        const panel = document.createElement('article'); panel.className = 'panel usage-table';
+        const h = document.createElement('h2'); h.textContent = title; panel.append(h);
+        const wrap = document.createElement('div'); wrap.className = 'table-wrap';
+        const t = document.createElement('table'); const head = t.createTHead().insertRow();
+        for (const [label] of cols) {const th = document.createElement('th'); th.textContent = label; head.append(th);}
+        const body = t.createTBody();
+        for (const row of rows) {const tr = body.insertRow(); for(const [,key,fn] of cols) tr.insertCell().textContent = fn ? fn(row[key]) : (row[key] ?? '—');}
+        if (!rows.length) {const cell = body.insertRow().insertCell();cell.colSpan=cols.length;cell.textContent='기록 없음';}
+        wrap.append(t); panel.append(wrap); $('usage-tables').append(panel);
+      }
+      const stats = [['호출','calls',fmt],['입력','input_tokens',fmt],['출력','output_tokens',fmt],['합계','total_tokens',fmt],['비용','cost',cost],['비용 미산정','cost_missing',fmt]];
+      table('모델별 사용량', data.models, [['모델','model'], ...stats]);
+      table('Agent / 노드별 사용량', data.agents, [['노드','agent_name'], ...stats]);
+      table('일별 사용량', data.daily, [['날짜','day'], ...stats]);
+      table('최근 호출 (최대 50개)', data.recent, [['시각','created_at'],['요청 ID','request_id'],['모델','model'],['노드','agent_name'],['토큰','total_tokens',fmt],['상태','status'],['수집','usage_source']]);
+    } catch (error) { if(seq === usageSequence) $('usage-feedback').textContent = error.message; }
+  }
+  $('usage-days').addEventListener('change', loadUsage);
   function setView(view) {
     state.view = view; state.page = 1;
     const [title, subtitle] = viewLabels[view];
@@ -432,7 +468,7 @@
     document.title = `${title} · CART_SIGNAL`;
     document.querySelectorAll('.nav-item[data-view]').forEach(b => { const active = b.dataset.view === view; b.classList.toggle('active', active); if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     const dataView = !toolViews.includes(view), overview = view === 'overview';
-    $('models-view').hidden = view !== 'models'; $('external-view').hidden = view !== 'external'; $('data-view').hidden = !dataView;
+    $('usage-view').hidden = view !== 'usage'; $('models-view').hidden = view !== 'models'; $('external-view').hidden = view !== 'external'; $('data-view').hidden = !dataView;
     // 운영 현황은 요약만, 요청 내역·오류 모니터링은 목록 중심으로 보여 줍니다.
     $('charts-section').hidden = !overview; $('ov-section').hidden = !overview; $('requests-panel').hidden = overview;
     // 지표 카드는 전체 요청 기준이라 운영 현황에서만 보여 줍니다(오류 화면은 실패만 걸러 의미가 달라짐).
@@ -442,6 +478,7 @@
     $('export').hidden = !dataView;
     if (view === 'models') { loadModelSettings(); loadRetrain(); } else stopRetrainPolling();
     if (view === 'external') loadExternal(true); else stopExternalPolling();
+    if (view === 'usage') loadUsage();
     if (dataView) load();
   }
 
@@ -473,7 +510,7 @@
     if (await load(true)) window.location.assign($('export').href);
   });
   $('clear-filters').addEventListener('click', resetFilters);
-  $('refresh').addEventListener('click', () => state.view === 'models' ? (loadModelSettings(), loadRetrain()) : state.view === 'external' ? loadExternal(true) : load()); $('retry').addEventListener('click', () => load());
+  $('refresh').addEventListener('click', () => state.view === 'models' ? (loadModelSettings(), loadRetrain()) : state.view === 'external' ? loadExternal(true) : state.view === 'usage' ? loadUsage() : load()); $('retry').addEventListener('click', () => load());
   $('prev-page').addEventListener('click', () => { if (state.page > 1) { state.page--; load(); } });
   $('next-page').addEventListener('click', () => { if (state.data && state.page * state.pageSize < state.data.total) { state.page++; load(); } });
   $('request-body').addEventListener('click', event => {

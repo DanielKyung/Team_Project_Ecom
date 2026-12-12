@@ -43,6 +43,16 @@ def get_openai_chat_client(model=None, *, model_config=None):
         base_url = environment_value("OPENAI_API_BASE") or environment_value("OPENAI_BASE_URL")
         if base_url:
             options["base_url"] = base_url
+    if config.provider == "openai_luna":
+        # 기존 Chat Completions Tool Calling 계약 유지
+        options.update(reasoning_effort="none", use_responses_api=False)
+    from common.llm_usage.collector import enabled
+    if enabled():
+        from common.llm_usage.callback import UsageCallback
+        provider = "openai" if config.provider == "openai_luna" else config.provider
+        options["callbacks"] = [UsageCallback(provider, config.model)]
+        if provider == "openai" and not options.get("base_url"):
+            options["stream_usage"] = True
     return ChatOpenAI(**options)
 
 # OpenAI 임베딩 모델 클라이언트 생성 함수
