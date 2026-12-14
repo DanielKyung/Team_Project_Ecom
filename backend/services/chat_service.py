@@ -69,7 +69,7 @@ class ChatService:
 
         thread_id = owned_thread(user_id, request.thread_id)
         started = time.perf_counter()
-        with request_log(request.message), model_request() as config:
+        with request_log(request.message) as request_id, model_request() as config:
             if not self._slots.acquire(timeout=600):
                 raise ServiceError("처리 대기 시간이 초과되었습니다. 잠시 후 다시 시도해 주세요.", 503)
             try:
@@ -81,9 +81,14 @@ class ChatService:
                         graph=self.graph,
                         metadata={"source": "api", "user_id": user_id},
                     )
+                    # 다음 요청이 결과 파일을 덮어쓰기 전에 응답용 복사까지 마칩니다.
+                    response = self.build_response(result, thread_id, time.perf_counter() - started, user_id)
+                    response.request_id = request_id
+                    response.model = config.public()["model"]
+                    response.elapsed_sec = round(time.perf_counter() - started, 3)
+                    return response
             finally:
                 self._slots.release()
-        return self.build_response(result, thread_id, time.perf_counter() - started, user_id)
 
     # ------------------------------------------------------------------ 결과 → JSON
     @staticmethod

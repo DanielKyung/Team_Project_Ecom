@@ -2,13 +2,21 @@
 
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=4000, description="사용자 메시지")
     thread_id: str | None = Field(None, max_length=300,
                                   description="서버가 발급한 API 대화 ID. 비우면 본인의 대화로 연결")
+
+
+    @field_validator("message")
+    @classmethod
+    def reject_blank_message(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("빈 메시지는 처리할 수 없습니다.")
+        return value
 
 
 class TablePayload(BaseModel):
@@ -40,6 +48,8 @@ class ChatResponse(BaseModel):
     awaiting_approval: bool = Field(False, description="승인 대기 중이면 True (다음 메시지로 승인/반려/수정/취소)")
     campaign: dict[str, Any] = Field(default_factory=dict, description="확정된 기획전 정보 (승인 처리 턴에서 반환)")
     elapsed_sec: float = 0.0
+    request_id: str | None = None  # 모니터링 DB의 요청 ID와 연결
+    model: str = ""  # 요청 시작 시 고정한 모델 (개별 호출 모델과 다를 수 있음)
 
 
 class ConversationMessage(BaseModel):

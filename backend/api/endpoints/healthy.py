@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from backend.api.dependencies import get_chat_service, get_db
+from backend.api.security import authenticated_user
 
 logger = logging.getLogger(__name__)
 
@@ -51,3 +52,22 @@ def agent_check(service=Depends(get_chat_service)):
         raise HTTPException(status_code=503, detail=status)
 
     return {"api": "ok", **status}
+
+
+@router.get("/monitoring")
+def monitoring_check(user_id: str = Depends(authenticated_user)):
+    """신규 모니터링 DB 및 필수 테이블 상태를 확인합니다 (인증 필요)."""
+    try:
+        from database.operations.connection import get_monitoring_engine
+
+        with get_monitoring_engine().connect() as conn:
+            ready = conn.execute(text("""
+                SELECT to_regclass('monitoring.llm_requests') IS NOT NULL
+                   AND to_regclass('monitoring.llm_usage') IS NOT NULL
+            """)).scalar_one()
+    except Exception:
+        logger.warning("모니터링 DB 상태 확인 실패", exc_info=False)
+        raise HTTPException(503, detail={"monitoring": "disconnected"}) from None
+    if not ready:
+        raise HTTPException(503, detail={"monitoring": "not_initialized"})
+    return {"monitoring": "ok"}

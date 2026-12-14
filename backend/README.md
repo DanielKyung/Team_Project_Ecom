@@ -96,3 +96,24 @@ export CART_SIGNAL_FILE_SIGNING_KEY='REPLACE_WITH_SEPARATE_RANDOM_SECRET_AT_LEAS
 이전 버전의 `api:<user_id>` 스레드 및 Slack `dm:`/`ch:` 스레드는 API에서 이어받을 수 없습니다.
 파일 URL은 1시간 유효한 서명 URL이며 **같은 인증 헤더**가 필요합니다. 결과 파일은 `runtime/api_downloads/` 아래에 고유한 이름으로 보관합니다.
 이 폴더는 웹 서버의 정적 파일 공개 경로로 마운트하지 마세요. 파일 만료 시 별도 정리 정책이 필요합니다.
+
+## 개인 고도화: FastAPI 서비스 계약
+
+기존 `/chat`을 공통 Agent 진입점으로 유지합니다. Slack의 직접 호출 경로는 변경하지 않습니다.
+응답의 `request_id`는 모니터링 DB `monitoring.llm_requests.request_id`와 연결할 수 있습니다(사용량이 기록된 경우).
+`model`은 요청 시작 시 고정한 모델이며 개별 SDK 호출 모델과 다를 수 있습니다.
+`GET /health/monitoring`은 `X-API-Key` 인증이 필요하며 신규 모니터링 DB와 두 테이블의 존재를 검사합니다.
+기존 `/health/db`는 기존 운영 DB 연결을 확인합니다. RAG 엔드포인트는 검색 구현 이후 추가합니다.
+
+현재 독립 인프라를 사용하는 경우 `docker compose -f docker-compose.infrastructure.yml up -d`로 실행합니다.
+서버는 기본적으로 로컬에만 바인딩합니다: `python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`.
+기존 API 키 및 파일 서명 키 설정이 필요합니다. 운영 DB와 모니터링 DB 설정은 분리되어 있습니다.
+
+```bash
+CART_SIGNAL_LLM_USAGE=0 python -m pytest -q tests/unit/test_fastapi_service.py
+CART_SIGNAL_LLM_USAGE=0 python -m pytest -q tests/local_checks/test_backend/test_chat_api.py
+```
+
+첫 테스트는 HTTP 계약과 인증을 가짜 서비스로 확인합니다. 두 번째 테스트는 기존 Agent 스텁 통합 테스트입니다.
+API 프로세스 내 기본 동시 처리 수는 1이며 응답 파일 복사까지 슬롯을 유지합니다.
+여러 프로세스 또는 Slack과 API 사이의 파일 경합을 해결하는 분산 잠금은 포함하지 않습니다.
