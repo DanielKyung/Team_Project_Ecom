@@ -1,0 +1,1639 @@
+{
+  "documents": 13686,
+  "questions": 100,
+  "model": "intfloat/multilingual-e5-small",
+  "cold_rag_ms": 5873.48,
+  "question_sha256": "f5dd0d442726eb1ed1e7325fddf7d91d7316568616258ccaee0f79e481ba76ab",
+  "legacy_note": "v2: 기존 주제명/표현 인식 후 사전 전체 확장. 미지원 주제는 빈 결과. 메모리 검색이며 기존 시스템 전체가 아님. 속도 직접 비교 제한.",
+  "legacy_diagnostics": [
+    {
+      "id": "V3001",
+      "category": "니트·스웨터",
+      "supported": true,
+      "terms": [
+        "보풀"
+      ]
+    },
+    {
+      "id": "V3002",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3003",
+      "category": "니트·스웨터",
+      "supported": true,
+      "terms": [
+        "두꺼",
+        "두껍",
+        "두께",
+        "얇"
+      ]
+    },
+    {
+      "id": "V3004",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3005",
+      "category": "니트·스웨터",
+      "supported": true,
+      "terms": [
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "컬러"
+      ]
+    },
+    {
+      "id": "V3006",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3007",
+      "category": "니트·스웨터",
+      "supported": true,
+      "terms": [
+        "비쳐",
+        "비치",
+        "비침"
+      ]
+    },
+    {
+      "id": "V3008",
+      "category": "니트·스웨터",
+      "supported": true,
+      "terms": [
+        "마감",
+        "박음질",
+        "재질",
+        "퀄리티",
+        "품질"
+      ]
+    },
+    {
+      "id": "V3009",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3010",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3011",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3012",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3013",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3014",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3015",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3016",
+      "category": "니트·스웨터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3017",
+      "category": "니트·스웨터",
+      "supported": true,
+      "terms": [
+        "두꺼",
+        "두껍",
+        "두께",
+        "얇"
+      ]
+    },
+    {
+      "id": "V3018",
+      "category": "니트·스웨터",
+      "supported": true,
+      "terms": [
+        "기장",
+        "사이즈",
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "작게",
+        "작아",
+        "정사이즈",
+        "커요",
+        "컬러",
+        "크게",
+        "크기",
+        "핏이"
+      ]
+    },
+    {
+      "id": "V3019",
+      "category": "니트·스웨터",
+      "supported": true,
+      "terms": [
+        "따듯",
+        "따뜻",
+        "보온"
+      ]
+    },
+    {
+      "id": "V3020",
+      "category": "니트·스웨터",
+      "supported": true,
+      "terms": [
+        "마감",
+        "박음질",
+        "재질",
+        "퀄리티",
+        "품질"
+      ]
+    },
+    {
+      "id": "V3021",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "비쳐",
+        "비치",
+        "비침"
+      ]
+    },
+    {
+      "id": "V3022",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "두꺼",
+        "두껍",
+        "두께",
+        "얇"
+      ]
+    },
+    {
+      "id": "V3023",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "늘어나",
+        "신축",
+        "쫀쫀",
+        "탄력"
+      ]
+    },
+    {
+      "id": "V3024",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "수축",
+        "줄어"
+      ]
+    },
+    {
+      "id": "V3025",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "마감",
+        "박음질",
+        "재질",
+        "퀄리티",
+        "품질"
+      ]
+    },
+    {
+      "id": "V3026",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "컬러"
+      ]
+    },
+    {
+      "id": "V3027",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "기장",
+        "사이즈",
+        "작게",
+        "작아",
+        "정사이즈",
+        "커요",
+        "크게",
+        "크기",
+        "핏이"
+      ]
+    },
+    {
+      "id": "V3028",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3029",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3030",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3031",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3032",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3033",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3034",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3035",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3036",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3037",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "두꺼",
+        "두껍",
+        "두께",
+        "비쳐",
+        "비치",
+        "비침",
+        "얇"
+      ]
+    },
+    {
+      "id": "V3038",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "늘어나",
+        "신축",
+        "쫀쫀",
+        "탄력"
+      ]
+    },
+    {
+      "id": "V3039",
+      "category": "반소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "기장",
+        "사이즈",
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "작게",
+        "작아",
+        "정사이즈",
+        "커요",
+        "컬러",
+        "크게",
+        "크기",
+        "핏이"
+      ]
+    },
+    {
+      "id": "V3040",
+      "category": "반소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3041",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "늘어나",
+        "신축",
+        "쫀쫀",
+        "탄력"
+      ]
+    },
+    {
+      "id": "V3042",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "기장",
+        "사이즈",
+        "작게",
+        "작아",
+        "정사이즈",
+        "커요",
+        "크게",
+        "크기",
+        "핏이"
+      ]
+    },
+    {
+      "id": "V3043",
+      "category": "긴소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3044",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "보풀"
+      ]
+    },
+    {
+      "id": "V3045",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "두꺼",
+        "두껍",
+        "두께",
+        "얇"
+      ]
+    },
+    {
+      "id": "V3046",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "수축",
+        "줄어"
+      ]
+    },
+    {
+      "id": "V3047",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "마감",
+        "박음질",
+        "재질",
+        "퀄리티",
+        "품질"
+      ]
+    },
+    {
+      "id": "V3048",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "컬러"
+      ]
+    },
+    {
+      "id": "V3049",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "마감",
+        "박음질",
+        "재질",
+        "퀄리티",
+        "품질"
+      ]
+    },
+    {
+      "id": "V3050",
+      "category": "긴소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3051",
+      "category": "긴소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3052",
+      "category": "긴소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3053",
+      "category": "긴소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3054",
+      "category": "긴소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3055",
+      "category": "긴소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3056",
+      "category": "긴소매 티셔츠",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3057",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "두꺼",
+        "두껍",
+        "두께",
+        "따듯",
+        "따뜻",
+        "보온",
+        "얇"
+      ]
+    },
+    {
+      "id": "V3058",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "기장",
+        "사이즈",
+        "작게",
+        "작아",
+        "정사이즈",
+        "커요",
+        "크게",
+        "크기",
+        "핏이"
+      ]
+    },
+    {
+      "id": "V3059",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "마감",
+        "박음질",
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "재질",
+        "컬러",
+        "퀄리티",
+        "품질"
+      ]
+    },
+    {
+      "id": "V3060",
+      "category": "긴소매 티셔츠",
+      "supported": true,
+      "terms": [
+        "늘어나",
+        "신축",
+        "쫀쫀",
+        "탄력"
+      ]
+    },
+    {
+      "id": "V3061",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "구김",
+        "주름"
+      ]
+    },
+    {
+      "id": "V3062",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "비쳐",
+        "비치",
+        "비침"
+      ]
+    },
+    {
+      "id": "V3063",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "마감",
+        "박음질",
+        "재질",
+        "퀄리티",
+        "품질"
+      ]
+    },
+    {
+      "id": "V3064",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "두꺼",
+        "두껍",
+        "두께",
+        "얇"
+      ]
+    },
+    {
+      "id": "V3065",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "컬러"
+      ]
+    },
+    {
+      "id": "V3066",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "기장",
+        "사이즈",
+        "작게",
+        "작아",
+        "정사이즈",
+        "커요",
+        "크게",
+        "크기",
+        "핏이"
+      ]
+    },
+    {
+      "id": "V3067",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "늘어나",
+        "신축",
+        "쫀쫀",
+        "탄력"
+      ]
+    },
+    {
+      "id": "V3068",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "수축",
+        "줄어"
+      ]
+    },
+    {
+      "id": "V3069",
+      "category": "셔츠·블라우스",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3070",
+      "category": "셔츠·블라우스",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3071",
+      "category": "셔츠·블라우스",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3072",
+      "category": "셔츠·블라우스",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3073",
+      "category": "셔츠·블라우스",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3074",
+      "category": "셔츠·블라우스",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3075",
+      "category": "셔츠·블라우스",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3076",
+      "category": "셔츠·블라우스",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3077",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "두꺼",
+        "두껍",
+        "두께",
+        "비쳐",
+        "비치",
+        "비침",
+        "얇"
+      ]
+    },
+    {
+      "id": "V3078",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "컬러"
+      ]
+    },
+    {
+      "id": "V3079",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "기장",
+        "마감",
+        "박음질",
+        "사이즈",
+        "작게",
+        "작아",
+        "재질",
+        "정사이즈",
+        "커요",
+        "퀄리티",
+        "크게",
+        "크기",
+        "품질",
+        "핏이"
+      ]
+    },
+    {
+      "id": "V3080",
+      "category": "셔츠·블라우스",
+      "supported": true,
+      "terms": [
+        "구김",
+        "주름"
+      ]
+    },
+    {
+      "id": "V3081",
+      "category": "아우터",
+      "supported": true,
+      "terms": [
+        "따듯",
+        "따뜻",
+        "보온"
+      ]
+    },
+    {
+      "id": "V3082",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3083",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3084",
+      "category": "아우터",
+      "supported": true,
+      "terms": [
+        "마감",
+        "박음질",
+        "재질",
+        "퀄리티",
+        "품질"
+      ]
+    },
+    {
+      "id": "V3085",
+      "category": "아우터",
+      "supported": true,
+      "terms": [
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "컬러"
+      ]
+    },
+    {
+      "id": "V3086",
+      "category": "아우터",
+      "supported": true,
+      "terms": [
+        "기장",
+        "사이즈",
+        "작게",
+        "작아",
+        "정사이즈",
+        "커요",
+        "크게",
+        "크기",
+        "핏이"
+      ]
+    },
+    {
+      "id": "V3087",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3088",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3089",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3090",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3091",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3092",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3093",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3094",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3095",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3096",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3097",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    },
+    {
+      "id": "V3098",
+      "category": "아우터",
+      "supported": true,
+      "terms": [
+        "기장",
+        "따듯",
+        "따뜻",
+        "보온",
+        "사이즈",
+        "작게",
+        "작아",
+        "정사이즈",
+        "커요",
+        "크게",
+        "크기",
+        "핏이"
+      ]
+    },
+    {
+      "id": "V3099",
+      "category": "아우터",
+      "supported": true,
+      "terms": [
+        "마감",
+        "박음질",
+        "색감",
+        "색깔",
+        "색상",
+        "색이",
+        "재질",
+        "컬러",
+        "퀄리티",
+        "품질"
+      ]
+    },
+    {
+      "id": "V3100",
+      "category": "아우터",
+      "supported": false,
+      "terms": []
+    }
+  ],
+  "pool_note": "첫 실행 Top5 후보 합집합, 전체 관련 문서 집합 아님",
+  "questions_without_pooled_relevant": 16,
+  "methods": {
+    "legacy_keyword": {
+      "precision_at_5": 0.164,
+      "hit_at_5": 0.35,
+      "mrr_at_5": 0.26,
+      "pooled_ndcg_at_5": 0.19826397072751278,
+      "retrieved": 2.45,
+      "latency_ms": 5.518652378814295,
+      "stable": 1,
+      "coverage": 0.49,
+      "duplicate_count": 0.14,
+      "dedup_precision_at_5": 0.156,
+      "dedup_hit_at_5": 0.35,
+      "dedup_mrr_at_5": 0.26166666666666666,
+      "dedup_pooled_ndcg_at_5": 0.19608428341797793,
+      "p50_ms": 4.170116502791643,
+      "p95_ms": 12.512449000496417
+    },
+    "keyword": {
+      "precision_at_5": 0.382,
+      "hit_at_5": 0.72,
+      "mrr_at_5": 0.5751666666666667,
+      "pooled_ndcg_at_5": 0.48290779979613946,
+      "retrieved": 5,
+      "latency_ms": 119.70121955460247,
+      "stable": 1,
+      "coverage": 1,
+      "duplicate_count": 0,
+      "dedup_precision_at_5": 0.382,
+      "dedup_hit_at_5": 0.72,
+      "dedup_mrr_at_5": 0.5751666666666667,
+      "dedup_pooled_ndcg_at_5": 0.4845699111306354,
+      "p50_ms": 116.257317509735,
+      "p95_ms": 150.6566220195964
+    },
+    "vector": {
+      "precision_at_5": 0.254,
+      "hit_at_5": 0.6,
+      "mrr_at_5": 0.42033333333333334,
+      "pooled_ndcg_at_5": 0.321238296260461,
+      "retrieved": 5,
+      "latency_ms": 70.08333033688056,
+      "stable": 1,
+      "coverage": 1,
+      "duplicate_count": 0.41,
+      "dedup_precision_at_5": 0.222,
+      "dedup_hit_at_5": 0.6,
+      "dedup_mrr_at_5": 0.42033333333333334,
+      "dedup_pooled_ndcg_at_5": 0.29931160232853155,
+      "p50_ms": 66.58598702051677,
+      "p95_ms": 85.96864499850199
+    },
+    "hybrid": {
+      "precision_at_5": 0.384,
+      "hit_at_5": 0.73,
+      "mrr_at_5": 0.5798333333333333,
+      "pooled_ndcg_at_5": 0.48858522563568374,
+      "retrieved": 5,
+      "latency_ms": 168.97253268844602,
+      "stable": 1,
+      "coverage": 1,
+      "duplicate_count": 0,
+      "dedup_precision_at_5": 0.384,
+      "dedup_hit_at_5": 0.73,
+      "dedup_mrr_at_5": 0.5798333333333333,
+      "dedup_pooled_ndcg_at_5": 0.4926560642610107,
+      "p50_ms": 166.24054551357403,
+      "p95_ms": 205.84132801741362
+    }
+  },
+  "by_category": {
+    "긴소매 티셔츠": {
+      "legacy_keyword": {
+        "precision_at_5": 0.14,
+        "hit_at_5": 0.35,
+        "mrr_at_5": 0.325,
+        "pooled_ndcg_at_5": 0.20665395502714523,
+        "retrieved": 3,
+        "latency_ms": 6.054645853388744,
+        "stable": 1,
+        "coverage": 0.6,
+        "duplicate_count": 0.15,
+        "dedup_precision_at_5": 0.14,
+        "dedup_hit_at_5": 0.35,
+        "dedup_mrr_at_5": 0.325,
+        "dedup_pooled_ndcg_at_5": 0.20665395502714523,
+        "p50_ms": 5.021715973271057,
+        "p95_ms": 9.808083006646484
+      },
+      "keyword": {
+        "precision_at_5": 0.29000000000000004,
+        "hit_at_5": 0.7,
+        "mrr_at_5": 0.4866666666666667,
+        "pooled_ndcg_at_5": 0.39702369529685877,
+        "retrieved": 5,
+        "latency_ms": 119.55970542039722,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.29000000000000004,
+        "dedup_hit_at_5": 0.7,
+        "dedup_mrr_at_5": 0.4866666666666667,
+        "dedup_pooled_ndcg_at_5": 0.39702369529685877,
+        "p50_ms": 115.25126750348136,
+        "p95_ms": 142.75018102489412
+      },
+      "vector": {
+        "precision_at_5": 0.22,
+        "hit_at_5": 0.6,
+        "mrr_at_5": 0.4791666666666667,
+        "pooled_ndcg_at_5": 0.31833687673962857,
+        "retrieved": 5,
+        "latency_ms": 69.29559833952226,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0.6,
+        "dedup_precision_at_5": 0.18,
+        "dedup_hit_at_5": 0.6,
+        "dedup_mrr_at_5": 0.4791666666666667,
+        "dedup_pooled_ndcg_at_5": 0.28986985526191406,
+        "p50_ms": 66.55036751180887,
+        "p95_ms": 79.34081897838041
+      },
+      "hybrid": {
+        "precision_at_5": 0.27,
+        "hit_at_5": 0.65,
+        "mrr_at_5": 0.385,
+        "pooled_ndcg_at_5": 0.3475378841193772,
+        "retrieved": 5,
+        "latency_ms": 165.4692616177878,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.27,
+        "dedup_hit_at_5": 0.65,
+        "dedup_mrr_at_5": 0.385,
+        "dedup_pooled_ndcg_at_5": 0.3551744677364132,
+        "p50_ms": 164.36301852809265,
+        "p95_ms": 184.6333600115031
+      }
+    },
+    "니트·스웨터": {
+      "legacy_keyword": {
+        "precision_at_5": 0.19,
+        "hit_at_5": 0.35,
+        "mrr_at_5": 0.24166666666666667,
+        "pooled_ndcg_at_5": 0.22868827776854386,
+        "retrieved": 2.25,
+        "latency_ms": 5.290656500922826,
+        "stable": 1,
+        "coverage": 0.45,
+        "duplicate_count": 0.05,
+        "dedup_precision_at_5": 0.18,
+        "dedup_hit_at_5": 0.35,
+        "dedup_mrr_at_5": 0.24166666666666667,
+        "dedup_pooled_ndcg_at_5": 0.2237438300932369,
+        "p50_ms": 3.962122485972941,
+        "p95_ms": 12.886655982583761
+      },
+      "keyword": {
+        "precision_at_5": 0.37,
+        "hit_at_5": 0.6,
+        "mrr_at_5": 0.5166666666666667,
+        "pooled_ndcg_at_5": 0.415918399692879,
+        "retrieved": 5,
+        "latency_ms": 120.5576855475859,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.37,
+        "dedup_hit_at_5": 0.6,
+        "dedup_mrr_at_5": 0.5166666666666667,
+        "dedup_pooled_ndcg_at_5": 0.4175342058931891,
+        "p50_ms": 117.07262849085964,
+        "p95_ms": 156.07745700981468
+      },
+      "vector": {
+        "precision_at_5": 0.32,
+        "hit_at_5": 0.6,
+        "mrr_at_5": 0.4225,
+        "pooled_ndcg_at_5": 0.34860830179589936,
+        "retrieved": 5,
+        "latency_ms": 72.73669923112418,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0.1,
+        "dedup_precision_at_5": 0.31,
+        "dedup_hit_at_5": 0.6,
+        "dedup_mrr_at_5": 0.4225,
+        "dedup_pooled_ndcg_at_5": 0.34046998079509727,
+        "p50_ms": 67.31720003881492,
+        "p95_ms": 98.19358302047476
+      },
+      "hybrid": {
+        "precision_at_5": 0.37,
+        "hit_at_5": 0.6,
+        "mrr_at_5": 0.48333333333333334,
+        "pooled_ndcg_at_5": 0.39300042443757677,
+        "retrieved": 5,
+        "latency_ms": 172.95900969960107,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.37,
+        "dedup_hit_at_5": 0.6,
+        "dedup_mrr_at_5": 0.48333333333333334,
+        "dedup_pooled_ndcg_at_5": 0.3965521437092742,
+        "p50_ms": 166.50822601513937,
+        "p95_ms": 241.37095897458494
+      }
+    },
+    "반소매 티셔츠": {
+      "legacy_keyword": {
+        "precision_at_5": 0.15,
+        "hit_at_5": 0.35,
+        "mrr_at_5": 0.2625,
+        "pooled_ndcg_at_5": 0.1819370409129445,
+        "retrieved": 2.5,
+        "latency_ms": 5.39192158030346,
+        "stable": 1,
+        "coverage": 0.5,
+        "duplicate_count": 0.15,
+        "dedup_precision_at_5": 0.14,
+        "dedup_hit_at_5": 0.35,
+        "dedup_mrr_at_5": 0.2625,
+        "dedup_pooled_ndcg_at_5": 0.1819370409129445,
+        "p50_ms": 4.288805008400232,
+        "p95_ms": 10.295031010173261
+      },
+      "keyword": {
+        "precision_at_5": 0.48000000000000004,
+        "hit_at_5": 0.75,
+        "mrr_at_5": 0.6916666666666667,
+        "pooled_ndcg_at_5": 0.5530571427644415,
+        "retrieved": 5,
+        "latency_ms": 117.24313966794095,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.48000000000000004,
+        "dedup_hit_at_5": 0.75,
+        "dedup_mrr_at_5": 0.6916666666666667,
+        "dedup_pooled_ndcg_at_5": 0.5530571427644415,
+        "p50_ms": 115.70649599889293,
+        "p95_ms": 154.90793000208214
+      },
+      "vector": {
+        "precision_at_5": 0.21,
+        "hit_at_5": 0.6,
+        "mrr_at_5": 0.39166666666666666,
+        "pooled_ndcg_at_5": 0.2706781160770388,
+        "retrieved": 5,
+        "latency_ms": 71.83630413007147,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0.05,
+        "dedup_precision_at_5": 0.21,
+        "dedup_hit_at_5": 0.6,
+        "dedup_mrr_at_5": 0.39166666666666666,
+        "dedup_pooled_ndcg_at_5": 0.2706781160770388,
+        "p50_ms": 67.51672649988905,
+        "p95_ms": 88.28636398538947
+      },
+      "hybrid": {
+        "precision_at_5": 0.46,
+        "hit_at_5": 0.75,
+        "mrr_at_5": 0.6416666666666667,
+        "pooled_ndcg_at_5": 0.5274585853692829,
+        "retrieved": 5,
+        "latency_ms": 165.7146556690956,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.46,
+        "dedup_hit_at_5": 0.75,
+        "dedup_mrr_at_5": 0.6416666666666667,
+        "dedup_pooled_ndcg_at_5": 0.5274585853692829,
+        "p50_ms": 166.2483345135115,
+        "p95_ms": 185.92013994930312
+      }
+    },
+    "셔츠·블라우스": {
+      "legacy_keyword": {
+        "precision_at_5": 0.14,
+        "hit_at_5": 0.45,
+        "mrr_at_5": 0.24583333333333332,
+        "pooled_ndcg_at_5": 0.169901520567821,
+        "retrieved": 3,
+        "latency_ms": 5.52652189702106,
+        "stable": 1,
+        "coverage": 0.6,
+        "duplicate_count": 0.2,
+        "dedup_precision_at_5": 0.14,
+        "dedup_hit_at_5": 0.45,
+        "dedup_mrr_at_5": 0.25416666666666665,
+        "dedup_pooled_ndcg_at_5": 0.1800315111680921,
+        "p50_ms": 4.748139996081591,
+        "p95_ms": 11.836684017907828
+      },
+      "keyword": {
+        "precision_at_5": 0.43,
+        "hit_at_5": 0.9,
+        "mrr_at_5": 0.6808333333333333,
+        "pooled_ndcg_at_5": 0.6155142215678128,
+        "retrieved": 5,
+        "latency_ms": 113.93435278635782,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.43,
+        "dedup_hit_at_5": 0.9,
+        "dedup_mrr_at_5": 0.6808333333333333,
+        "dedup_pooled_ndcg_at_5": 0.6222089720399825,
+        "p50_ms": 112.50291700707749,
+        "p95_ms": 135.48295898362994
+      },
+      "vector": {
+        "precision_at_5": 0.25,
+        "hit_at_5": 0.7,
+        "mrr_at_5": 0.5291666666666667,
+        "pooled_ndcg_at_5": 0.37144354789363193,
+        "retrieved": 5,
+        "latency_ms": 67.73575114784762,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0.45,
+        "dedup_precision_at_5": 0.21000000000000002,
+        "dedup_hit_at_5": 0.7,
+        "dedup_mrr_at_5": 0.5291666666666667,
+        "dedup_pooled_ndcg_at_5": 0.34395136861729136,
+        "p50_ms": 65.6254974892363,
+        "p95_ms": 74.05952201224864
+      },
+      "hybrid": {
+        "precision_at_5": 0.46,
+        "hit_at_5": 0.95,
+        "mrr_at_5": 0.8183333333333334,
+        "pooled_ndcg_at_5": 0.6980727280154697,
+        "retrieved": 5,
+        "latency_ms": 163.2520122201337,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.46,
+        "dedup_hit_at_5": 0.95,
+        "dedup_mrr_at_5": 0.8183333333333334,
+        "dedup_pooled_ndcg_at_5": 0.7052661513526048,
+        "p50_ms": 161.14294150611386,
+        "p95_ms": 188.87672101845965
+      }
+    },
+    "아우터": {
+      "legacy_keyword": {
+        "precision_at_5": 0.2,
+        "hit_at_5": 0.25,
+        "mrr_at_5": 0.225,
+        "pooled_ndcg_at_5": 0.2041390593611093,
+        "retrieved": 1.5,
+        "latency_ms": 5.329516062435384,
+        "stable": 1,
+        "coverage": 0.3,
+        "duplicate_count": 0.15,
+        "dedup_precision_at_5": 0.18,
+        "dedup_hit_at_5": 0.25,
+        "dedup_mrr_at_5": 0.225,
+        "dedup_pooled_ndcg_at_5": 0.18805507988847092,
+        "p50_ms": 3.4554699959699064,
+        "p95_ms": 12.76895502815023
+      },
+      "keyword": {
+        "precision_at_5": 0.34,
+        "hit_at_5": 0.65,
+        "mrr_at_5": 0.5,
+        "pooled_ndcg_at_5": 0.4330255396587052,
+        "retrieved": 5,
+        "latency_ms": 127.21121435073049,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.34,
+        "dedup_hit_at_5": 0.65,
+        "dedup_mrr_at_5": 0.5,
+        "dedup_pooled_ndcg_at_5": 0.4330255396587052,
+        "p50_ms": 126.74017398967408,
+        "p95_ms": 148.36221002042294
+      },
+      "vector": {
+        "precision_at_5": 0.27,
+        "hit_at_5": 0.5,
+        "mrr_at_5": 0.2791666666666667,
+        "pooled_ndcg_at_5": 0.2971246387961064,
+        "retrieved": 5,
+        "latency_ms": 68.81229883583728,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0.85,
+        "dedup_precision_at_5": 0.2,
+        "dedup_hit_at_5": 0.5,
+        "dedup_mrr_at_5": 0.2791666666666667,
+        "dedup_pooled_ndcg_at_5": 0.2515886908913164,
+        "p50_ms": 66.36681201052852,
+        "p95_ms": 83.61526002408937
+      },
+      "hybrid": {
+        "precision_at_5": 0.36,
+        "hit_at_5": 0.7,
+        "mrr_at_5": 0.5708333333333333,
+        "pooled_ndcg_at_5": 0.47685650623671205,
+        "retrieved": 5,
+        "latency_ms": 177.46772423561197,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.36,
+        "dedup_hit_at_5": 0.7,
+        "dedup_mrr_at_5": 0.5708333333333333,
+        "dedup_pooled_ndcg_at_5": 0.4788289731374784,
+        "p50_ms": 175.55925899068825,
+        "p95_ms": 206.29096199991181
+      }
+    }
+  },
+  "by_question_type": {
+    "복합": {
+      "legacy_keyword": {
+        "precision_at_5": 0.2,
+        "hit_at_5": 0.55,
+        "mrr_at_5": 0.36666666666666664,
+        "pooled_ndcg_at_5": 0.2822899665202597,
+        "retrieved": 4.25,
+        "latency_ms": 8.337457301483179,
+        "stable": 1,
+        "coverage": 0.85,
+        "duplicate_count": 0.25,
+        "dedup_precision_at_5": 0.19,
+        "dedup_hit_at_5": 0.55,
+        "dedup_mrr_at_5": 0.37083333333333335,
+        "dedup_pooled_ndcg_at_5": 0.2756346782302636,
+        "p50_ms": 7.525746012106538,
+        "p95_ms": 13.092118024360389
+      },
+      "keyword": {
+        "precision_at_5": 0.35000000000000003,
+        "hit_at_5": 0.8,
+        "mrr_at_5": 0.6541666666666667,
+        "pooled_ndcg_at_5": 0.5282402618270953,
+        "retrieved": 5,
+        "latency_ms": 131.38253723542826,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.35000000000000003,
+        "dedup_hit_at_5": 0.8,
+        "dedup_mrr_at_5": 0.6541666666666667,
+        "dedup_pooled_ndcg_at_5": 0.5282402618270953,
+        "p50_ms": 130.5330270261038,
+        "p95_ms": 156.07745700981468
+      },
+      "vector": {
+        "precision_at_5": 0.11,
+        "hit_at_5": 0.35,
+        "mrr_at_5": 0.2625,
+        "pooled_ndcg_at_5": 0.18322461220960395,
+        "retrieved": 5,
+        "latency_ms": 68.42308862154216,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0.5,
+        "dedup_precision_at_5": 0.11,
+        "dedup_hit_at_5": 0.35,
+        "dedup_mrr_at_5": 0.2625,
+        "dedup_pooled_ndcg_at_5": 0.18322461220960395,
+        "p50_ms": 66.13073300104588,
+        "p95_ms": 75.95101901097223
+      },
+      "hybrid": {
+        "precision_at_5": 0.38,
+        "hit_at_5": 0.75,
+        "mrr_at_5": 0.6166666666666667,
+        "pooled_ndcg_at_5": 0.52589264632689,
+        "retrieved": 5,
+        "latency_ms": 179.5752796024317,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.38,
+        "dedup_hit_at_5": 0.75,
+        "dedup_mrr_at_5": 0.6166666666666667,
+        "dedup_pooled_ndcg_at_5": 0.52589264632689,
+        "p50_ms": 176.32062203483656,
+        "p95_ms": 206.29096199991181
+      }
+    },
+    "의미": {
+      "legacy_keyword": {
+        "precision_at_5": 0.0,
+        "hit_at_5": 0,
+        "mrr_at_5": 0,
+        "pooled_ndcg_at_5": 0.0,
+        "retrieved": 0,
+        "latency_ms": 3.386110545317125,
+        "stable": 1,
+        "coverage": 0,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.0,
+        "dedup_hit_at_5": 0,
+        "dedup_mrr_at_5": 0,
+        "dedup_pooled_ndcg_at_5": 0.0,
+        "p50_ms": 3.31267699948512,
+        "p95_ms": 3.947546996641904
+      },
+      "keyword": {
+        "precision_at_5": 0.35333333333333333,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_5": 0.5388888888888889,
+        "pooled_ndcg_at_5": 0.4892156018826796,
+        "retrieved": 5,
+        "latency_ms": 112.47188841031554,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.35333333333333333,
+        "dedup_hit_at_5": 0.6666666666666666,
+        "dedup_mrr_at_5": 0.5388888888888889,
+        "dedup_pooled_ndcg_at_5": 0.4892156018826796,
+        "p50_ms": 107.74176151608117,
+        "p95_ms": 139.31387098273262
+      },
+      "vector": {
+        "precision_at_5": 0.23333333333333334,
+        "hit_at_5": 0.5666666666666667,
+        "mrr_at_5": 0.4027777777777778,
+        "pooled_ndcg_at_5": 0.3352765879842361,
+        "retrieved": 5,
+        "latency_ms": 71.246486745723,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0.4666666666666667,
+        "dedup_precision_at_5": 0.20666666666666667,
+        "dedup_hit_at_5": 0.5666666666666667,
+        "dedup_mrr_at_5": 0.4027777777777778,
+        "dedup_pooled_ndcg_at_5": 0.31658685634788436,
+        "p50_ms": 66.74844250665046,
+        "p95_ms": 93.9079350209795
+      },
+      "hybrid": {
+        "precision_at_5": 0.34,
+        "hit_at_5": 0.7666666666666667,
+        "mrr_at_5": 0.5494444444444444,
+        "pooled_ndcg_at_5": 0.48375065796551425,
+        "retrieved": 5,
+        "latency_ms": 162.26676618745034,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.34,
+        "dedup_hit_at_5": 0.7666666666666667,
+        "dedup_mrr_at_5": 0.5494444444444444,
+        "dedup_pooled_ndcg_at_5": 0.4888417137102049,
+        "p50_ms": 158.91815602662973,
+        "p95_ms": 194.95853001717478
+      }
+    },
+    "일반": {
+      "legacy_keyword": {
+        "precision_at_5": 0.248,
+        "hit_at_5": 0.48,
+        "mrr_at_5": 0.37333333333333335,
+        "pooled_ndcg_at_5": 0.28361195484692164,
+        "retrieved": 3.2,
+        "latency_ms": 5.6706555098450435,
+        "stable": 1,
+        "coverage": 0.64,
+        "duplicate_count": 0.18,
+        "dedup_precision_at_5": 0.23600000000000002,
+        "dedup_hit_at_5": 0.48,
+        "dedup_mrr_at_5": 0.375,
+        "dedup_pooled_ndcg_at_5": 0.2819146955438504,
+        "p50_ms": 5.232913477811962,
+        "p95_ms": 10.49992599291727
+      },
+      "keyword": {
+        "precision_at_5": 0.41200000000000003,
+        "hit_at_5": 0.72,
+        "mrr_at_5": 0.5653333333333334,
+        "pooled_ndcg_at_5": 0.46099013373183306,
+        "retrieved": 5,
+        "latency_ms": 119.36629116884433,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.41200000000000003,
+        "dedup_hit_at_5": 0.72,
+        "dedup_mrr_at_5": 0.5653333333333334,
+        "dedup_pooled_ndcg_at_5": 0.464314356400825,
+        "p50_ms": 116.257317509735,
+        "p95_ms": 140.59028500923887
+      },
+      "vector": {
+        "precision_at_5": 0.324,
+        "hit_at_5": 0.72,
+        "mrr_at_5": 0.494,
+        "pooled_ndcg_at_5": 0.36802079484653877,
+        "retrieved": 5,
+        "latency_ms": 70.04953317771044,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0.34,
+        "dedup_precision_at_5": 0.276,
+        "dedup_hit_at_5": 0.72,
+        "dedup_mrr_at_5": 0.494,
+        "dedup_pooled_ndcg_at_5": 0.3353812459644909,
+        "p50_ms": 66.84925447916612,
+        "p95_ms": 85.96864499850199
+      },
+      "hybrid": {
+        "precision_at_5": 0.41200000000000003,
+        "hit_at_5": 0.7,
+        "mrr_at_5": 0.5833333333333334,
+        "pooled_ndcg_at_5": 0.4765629979613029,
+        "retrieved": 5,
+        "latency_ms": 168.75489382344918,
+        "stable": 1,
+        "coverage": 1,
+        "duplicate_count": 0,
+        "dedup_precision_at_5": 0.41200000000000003,
+        "dedup_hit_at_5": 0.7,
+        "dedup_mrr_at_5": 0.5833333333333334,
+        "dedup_pooled_ndcg_at_5": 0.4816500417651425,
+        "p50_ms": 165.3426350094378,
+        "p95_ms": 210.05512197734788
+      }
+    }
+  },
+  "legacy_supported_questions": 49,
+  "legacy_supported_methods": {
+    "legacy_keyword": {
+      "precision_at_5": 0.3346938775510204,
+      "hit_at_5": 0.7142857142857143,
+      "mrr_at_5": 0.5306122448979592,
+      "pooled_ndcg_at_5": 0.4046203484234955,
+      "retrieved": 5,
+      "latency_ms": 7.683152453276981,
+      "stable": 1,
+      "coverage": 1,
+      "duplicate_count": 0.2857142857142857,
+      "dedup_precision_at_5": 0.3183673469387755,
+      "dedup_hit_at_5": 0.7142857142857143,
+      "dedup_mrr_at_5": 0.5340136054421769,
+      "dedup_pooled_ndcg_at_5": 0.4001720069754651,
+      "p50_ms": 6.811163038946688,
+      "p95_ms": 13.023609993979335
+    },
+    "keyword": {
+      "precision_at_5": 0.3836734693877551,
+      "hit_at_5": 0.7755102040816326,
+      "mrr_at_5": 0.595578231292517,
+      "pooled_ndcg_at_5": 0.4610653339530725,
+      "retrieved": 5,
+      "latency_ms": 126.8834639891038,
+      "stable": 1,
+      "coverage": 1,
+      "duplicate_count": 0,
+      "dedup_precision_at_5": 0.3836734693877551,
+      "dedup_hit_at_5": 0.7755102040816326,
+      "dedup_mrr_at_5": 0.595578231292517,
+      "dedup_pooled_ndcg_at_5": 0.46445739790102347,
+      "p50_ms": 121.23104801867157,
+      "p95_ms": 156.07745700981468
+    },
+    "vector": {
+      "precision_at_5": 0.2571428571428572,
+      "hit_at_5": 0.6122448979591837,
+      "mrr_at_5": 0.43197278911564624,
+      "pooled_ndcg_at_5": 0.3067023176727761,
+      "retrieved": 5,
+      "latency_ms": 69.6648680193185,
+      "stable": 1,
+      "coverage": 1,
+      "duplicate_count": 0.3877551020408163,
+      "dedup_precision_at_5": 0.22448979591836735,
+      "dedup_hit_at_5": 0.6122448979591837,
+      "dedup_mrr_at_5": 0.43197278911564624,
+      "dedup_pooled_ndcg_at_5": 0.28382296031746507,
+      "p50_ms": 66.26789597794414,
+      "p95_ms": 84.21546901809052
+    },
+    "hybrid": {
+      "precision_at_5": 0.40408163265306124,
+      "hit_at_5": 0.7551020408163265,
+      "mrr_at_5": 0.6462585034013606,
+      "pooled_ndcg_at_5": 0.5152822067623207,
+      "retrieved": 5,
+      "latency_ms": 174.94411963682788,
+      "stable": 1,
+      "coverage": 1,
+      "duplicate_count": 0,
+      "dedup_precision_at_5": 0.40408163265306124,
+      "dedup_hit_at_5": 0.7551020408163265,
+      "dedup_mrr_at_5": 0.6462585034013606,
+      "dedup_pooled_ndcg_at_5": 0.5196679792557217,
+      "p50_ms": 171.60880303708836,
+      "p95_ms": 211.178719997406
+    }
+  },
+  "evaluation_scope": "full"
+}

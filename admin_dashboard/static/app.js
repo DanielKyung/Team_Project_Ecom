@@ -437,7 +437,7 @@
       if (seq !== usageSequence || state.view !== 'usage') return;
       const a = data.summary;
       $('usage-feedback').textContent = `사용량 미수집/부분 수집 ${a.usage_missing}회 · 비용 미산정 ${a.cost_missing}회 · 요청 ID가 없는 호출은 요청 수에서 제외`;
-      for (const [label, value] of [['전체 토큰', fmt(a.total_tokens)], ['입력', fmt(a.input_tokens)], ['출력', fmt(a.output_tokens)], ['추정 비용 (산정분만)', cost(a.cost)], ['LLM 호출', fmt(a.calls)], ['식별된 요청', fmt(a.requests)], ['실패 호출', fmt(a.errors)], ['평균 호출 시간(ms)', fmt(a.avg_ms)]]) {
+      for (const [label, value] of [['전체 토큰', fmt(a.total_tokens)], ['입력', fmt(a.input_tokens)], ['출력', fmt(a.output_tokens)], ['추정 비용 (산정분만)', cost(a.cost)], ['모델 호출 (임베딩 포함)', fmt(a.calls)], ['식별된 요청', fmt(a.requests)], ['실패 호출', fmt(a.errors)], ['평균 호출 시간(ms)', fmt(a.avg_ms)]]) {
         const el = document.createElement('div'); el.className = 'usage-stat';
         const name = document.createElement('small'); name.textContent = label;
         const val = document.createElement('strong'); val.textContent = value; el.append(name,val); $('usage-summary').append(el);
@@ -454,7 +454,7 @@
         wrap.append(t); panel.append(wrap); $('usage-tables').append(panel);
       }
       const stats = [['호출','calls',fmt],['입력','input_tokens',fmt],['출력','output_tokens',fmt],['합계','total_tokens',fmt],['비용','cost',cost],['비용 미산정','cost_missing',fmt]];
-      table('모델별 사용량', data.models, [['모델','model'], ...stats]);
+      table('모델별 사용량', data.models, [['제공사','provider'],['모델','model'], ...stats]);
       table('Agent / 노드별 사용량', data.agents, [['노드','agent_name'], ...stats]);
       table('일별 사용량', data.daily, [['날짜','day'], ...stats]);
       table('최근 호출 (최대 50개)', data.recent, [['시각','created_at'],['요청 ID','request_id'],['모델','model'],['노드','agent_name'],['토큰','total_tokens',fmt],['상태','status'],['수집','usage_source']]);

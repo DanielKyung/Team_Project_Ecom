@@ -87,3 +87,10 @@ xxhash==4.0.2
 zstandard==0.25.0
 python-docx==1.2.0
 reportlab==5.0.1
+
+# =========================================================
+# RAG - Local Embedding (E5-small)
+# =========================================================
+onnxruntime==1.23.0
+tokenizers==0.23.3
+huggingface-hub==2.7.0

@@ -103,7 +103,7 @@ export CART_SIGNAL_FILE_SIGNING_KEY='REPLACE_WITH_SEPARATE_RANDOM_SECRET_AT_LEAS
 응답의 `request_id`는 모니터링 DB `monitoring.llm_requests.request_id`와 연결할 수 있습니다(사용량이 기록된 경우).
 `model`은 요청 시작 시 고정한 모델이며 개별 SDK 호출 모델과 다를 수 있습니다.
 `GET /health/monitoring`은 `X-API-Key` 인증이 필요하며 신규 모니터링 DB와 두 테이블의 존재를 검사합니다.
-기존 `/health/db`는 기존 운영 DB 연결을 확인합니다. RAG 엔드포인트는 검색 구현 이후 추가합니다.
+기존 `/health/db`는 기존 운영 DB 연결을 확인합니다. RAG 엔드포인트는 아래 로컬 RAG 설정을 참고합니다.
 
 현재 독립 인프라를 사용하는 경우 `docker compose -f docker-compose.infrastructure.yml up -d`로 실행합니다.
 서버는 기본적으로 로컬에만 바인딩합니다: `python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`.
@@ -117,3 +117,29 @@ CART_SIGNAL_LLM_USAGE=0 python -m pytest -q tests/local_checks/test_backend/test
 첫 테스트는 HTTP 계약과 인증을 가짜 서비스로 확인합니다. 두 번째 테스트는 기존 Agent 스텁 통합 테스트입니다.
 API 프로세스 내 기본 동시 처리 수는 1이며 응답 파일 복사까지 슬롯을 유지합니다.
 여러 프로세스 또는 Slack과 API 사이의 파일 경합을 해결하는 분산 잠금은 포함하지 않습니다.
+
+## 개인 고도화: 로컬 RAG (E5-small / OpenAI 선택)
+
+기본값은 `RAG_EMBEDDING_PROVIDER=local`입니다. `requirements.txt`의 ONNX Runtime, Tokenizers,
+Hugging Face Hub를 사용하며 최초 공개 모델 다운로드 이후 CPU에서 임베딩을 생성합니다.
+모델 파일은 Hugging Face 캐시에 보관하며 Git에 포함하지 않습니다. 로컬 모델은 384차원,
+OpenAI(`RAG_EMBEDDING_PROVIDER=openai`)는 기존 1536차원입니다. OpenAI 사용 시 유효한
+`OPENAI_API_KEY`와 외부 전송 허용 `CART_SIGNAL_RAG_EXTERNAL=1`이 필요합니다.
+모델을 바꾸면 해당 모델의 리뷰 벡터를 별도로 적재해야 합니다. 서로 다른 벡터는 비교하지 않습니다.
+긴 리뷰는 토큰 구간별 평균을 합쳐 하나의 문서 벡터로 관리합니다. 검색 품질은 별도 평가 대상입니다.
+
+독립 PostgreSQL 인프라에 기존 001, 002 적용 이후 003을 적용합니다.
+
+```bash
+docker exec -i cartsignal_infra_postgres psql -U cart_signal -d cartsignal_db -v ON_ERROR_STOP=1 < infrastructure/postgres/migrations/003_rag_multi_embedding.sql
+RAG_EMBEDDING_PROVIDER=local python -m scripts.ingest_reviews --per-category 30 --batch-size 8
+RAG_EMBEDDING_PROVIDER=local python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+`/docs`에서 기존 `X-API-Key` 인증 후 `GET /rag/status`, `POST /rag/search`를 확인합니다.
+예: `{"query":"바람이 들어와서 추운 옷에 대한 불만","category":"아우터","top_k":5}`.
+샘플 적재는 전체 리뷰를 대표하지 않습니다. `--per-category` 없이 `--limit`도 생략하면 전체 적재합니다.
+시장 분석 Agent의 `search_musinsa_reviews` Tool은 같은 검색 서비스를 이용합니다.
+별도 생성형 LLM이 없어도 Tool 및 검색 API 자체는 실행할 수 있습니다. 생성형 LLM으로 리뷰를 전달하는 경우
+데이터 사용 권한 및 외부 전송 정책을 확인해야 합니다. 로컬 임베딩은 외부 임베딩 API 비용만 0이며
+장비·전력·생성형 LLM 비용은 제외합니다. 모니터링의 로컬 입력 토큰은 prefix, 특수 토큰, 분할 구간을 포함합니다.

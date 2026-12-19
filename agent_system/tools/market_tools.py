@@ -1,10 +1,11 @@
-"""시장 분석 Tool 5개. 로컬 시장 데이터와 공통 분석 함수를 직접 사용한다."""
+"""시장 분석 Tool. 로컬 시장 데이터와 공통 분석 함수를 직접 사용한다."""
 
 from __future__ import annotations
 
 from agent_system.common_tools.external_data import musinsa_sample, trend_files
 from shared_analysis.market import review_analysis, selling_points, trend_analysis, youtube_analysis
 from shared_analysis.market.common import clean_words
+from common.rag.agent_tool import search_musinsa_reviews
 
 SOURCES = {
     "naver": "네이버 쇼핑인사이트",
@@ -163,12 +164,13 @@ MARKET_TOOLS = {
     "analyze_youtube_trends": analyze_youtube_trends,
     "analyze_competitor_reviews": analyze_competitor_reviews,
     "analyze_selling_points": analyze_selling_points,
+    "search_musinsa_reviews": search_musinsa_reviews,
 }
 
 # Tool → 출처 key (답변의 data_sources 표시용)
 TOOL_SOURCE = {"get_shopping_trends": "naver", "analyze_trend_sustainability": "naver",
                "analyze_youtube_trends": "youtube", "analyze_competitor_reviews": "musinsa",
-               "analyze_selling_points": "musinsa"}
+               "analyze_selling_points": "musinsa", "search_musinsa_reviews": "musinsa"}
 
 
 def data_status() -> dict:

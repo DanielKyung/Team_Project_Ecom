@@ -48,6 +48,8 @@ def record(provider, model, agent_name, usage=None, *, status="success", latency
         from database.operations.llm_usage_repository import insert_usage
         u = normalize(usage)
         source = "api" if all(u[k] is not None for k in ("input_tokens", "output_tokens")) else "partial" if any(v is not None for v in u.values()) else "missing"
+        if provider == "local" and source == "api":
+            source = "local"
         insert_usage(dict(call_id=str(call_id or uuid4()), request_id=run_id,
                           provider=provider, model=model, agent_name=agent_name,
                           **u, estimated_cost_usd=estimate(provider, model, u),

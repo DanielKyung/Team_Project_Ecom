@@ -26,7 +26,7 @@ def summary(days):
         sum(input_tokens) AS input_tokens, sum(output_tokens) AS output_tokens,
         sum(total_tokens) AS total_tokens, sum(estimated_cost_usd) AS cost,
         count(*) FILTER (WHERE estimated_cost_usd IS NULL) AS cost_missing,
-        count(*) FILTER (WHERE usage_source <> 'api') AS usage_missing,
+        count(*) FILTER (WHERE usage_source NOT IN ('api', 'local')) AS usage_missing,
         count(*) FILTER (WHERE status = 'error') AS errors,
         round(avg(latency_ms), 1) AS avg_ms"""
     base = " FROM monitoring.llm_usage" + where

@@ -143,7 +143,7 @@ AGENTS: list[AgentSpec] = [
         description=(
             "시장 관심도와 외부 상품 리뷰를 분석해 기획전 방향과 콘텐츠 근거를 제공합니다. "
             "네이버 쇼핑인사이트 검색 추이, 관심 상승률과 기획전 기간까지의 지속 가능성, 유튜브 영상 추이, "
-            "무신사 유사 상품 리뷰의 언급률·불만 비율, 경쟁 상품의 소구점(소재·핏·관리·디자인), "
+            "무신사 유사 상품 리뷰의 언급률·불만 비율, 의미 기반 리뷰 사례 검색(RAG), 경쟁 상품의 소구점(소재·핏·관리·디자인), "
             "로컬 시장 데이터 근거를 다룹니다. 자사(H&M) 상품 선정은 하지 않습니다."
         ),
         examples=("요즘 니트 관련 키워드 중 뜨는 게 뭐야?", "하프집업 니트 리뷰에서 고객이 자주 보는 항목은?",
@@ -151,7 +151,7 @@ AGENTS: list[AgentSpec] = [
         runner="agent_system.agents.market_analysis_agent:run",
         enabled=True,
         tools=("get_shopping_trends", "analyze_trend_sustainability", "analyze_youtube_trends",
-               "analyze_competitor_reviews", "analyze_selling_points"),
+               "analyze_competitor_reviews", "analyze_selling_points", "search_musinsa_reviews"),
         scenario="메인: 카테고리 선정·키워드 평가·경쟁 상품 소구점 분석 / 서브: 퍼플 트렌드 근거, 리뷰 기반 촬영 포인트",
     ),
     AgentSpec(
